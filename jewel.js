@@ -105,9 +105,31 @@ function materials(){if(mats)return;
  mats={pearl:new T.MeshPhysicalMaterial({color:'#d8c8be',roughness:.26,clearcoat:.8,clearcoatRoughness:.1,sheen:.35,sheenColor:new T.Color('#ffc9d2'),iridescence:.4,envMapIntensity:.8})};
  for(const[k,v]of Object.entries(METAL)){const f=(c,r,e,side)=>new T.MeshStandardMaterial({color:c,metalness:1,roughness:r,envMapIntensity:e,side});mats[k]=f(v[0],v[1],1.4,T.FrontSide);mats[k+'2']=f(v[0],v[1]+.1,1.3,T.DoubleSide);mats[k+'D']=f(new T.Color(v[0]).multiplyScalar(.76),v[1]+.18,1.2,T.DoubleSide)}
  for(const[k,v]of Object.entries(GEM)){const p=k==='polki';mats[k]=new T.MeshPhysicalMaterial({color:v[0],emissive:v[1],emissiveIntensity:p?.25:.4,metalness:p?.25:.7,roughness:.08,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:p?1.2:2.1})}}
+// Velvet woven with a half-drop trellis and lotus, in gold thread
+const TILE=.3,W3=new Map();
+function weave(bg,k){const id=bg+k;if(W3.has(id))return W3.get(id);const N=768,H=N,mk=()=>{const c=document.createElement('canvas');c.width=N;c.height=H;return[c,c.getContext('2d')]};
+ const lotus=(x,cx,cy,u)=>{x.save();x.translate(cx,cy);x.scale(u,u);x.lineWidth=2.6/u*1.0;
+  const petal=(a,l,w)=>{x.save();x.rotate(a);x.beginPath();x.moveTo(0,0);x.bezierCurveTo(w,-l*.3,w*.9,-l*.7,0,-l);x.bezierCurveTo(-w*.9,-l*.7,-w,-l*.3,0,0);x.stroke();x.beginPath();x.moveTo(0,-l*.22);x.lineTo(0,-l*.62);x.stroke();x.restore()};
+  for(const[a,l,w]of[[0,62,17],[.5,56,15],[-.5,56,15],[1,48,13],[-1,48,13],[1.5,38,10],[-1.5,38,10]])petal(a,l,w);
+  for(const d of[-1,1]){x.beginPath();x.moveTo(0,6);x.bezierCurveTo(d*20,34,d*46,30,d*44,10);x.bezierCurveTo(d*42,-2,d*28,2,d*31,13);x.stroke()}
+  x.beginPath();x.moveTo(0,4);x.lineTo(0,46);x.stroke();for(const[a,b,c]of[[0,56,4.5],[0,-76,4],[0,0,6]]){x.beginPath();x.arc(a,b,c,0,7);x.fill()}x.restore()};
+ const draw=(x,st)=>{x.strokeStyle=x.fillStyle=st;x.lineCap=x.lineJoin='round';
+  for(const[w,o]of[[3.4,0],[1.5,11]])for(const d of[-1,1])for(const sh of[-N,0,N]){x.lineWidth=w;x.beginPath();for(let y=-8;y<=H+8;y+=4){const X=N/2+sh+d*(N/4*(1-Math.cos(y/H*2*Math.PI))-o);y<0?x.moveTo(X,y):x.lineTo(X,y)}x.stroke()}
+  for(const d of[-1,1])for(let y=0;y<H;y+=24){x.beginPath();x.arc(N/2+d*(N/4*(1-Math.cos(y/H*2*Math.PI))-24),y,2.4,0,7);x.fill()}
+  lotus(x,N/2,H/2,2.1);for(const X of[0,N])for(const Y of[0,H])lotus(x,X,Y,2.1)};
+ const[mc,m]=mk(),[rc,r]=mk(),[bc,b]=mk();
+ m.fillStyle=bg;m.fillRect(0,0,N,H);m.globalAlpha=k;draw(m,'#d9a548');
+ r.fillStyle='rgb(0,158,0)';r.fillRect(0,0,N,H);r.globalAlpha=Math.min(1,k*1.25);draw(r,'rgb(0,92,235)');
+ b.fillStyle='#777';b.fillRect(0,0,N,H);const im=b.getImageData(0,0,N,H);let sd=5;for(let i=0;i<im.data.length;i+=4){sd=(sd*16807)%2147483647;const v=119+(sd%17)-8;im.data[i]=im.data[i+1]=im.data[i+2]=v}b.putImageData(im,0,0);draw(b,'#d2d2d2');
+ const tx=(c,col)=>{const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;if(col)t.colorSpace=T.SRGBColorSpace;return t},out={map:tx(mc,1),mr:tx(rc),bump:tx(bc)};W3.set(id,out);return out}
+// Slow gold dust in the light
+function motes(cx,cy,vw,vh,n){const g=new T.BufferGeometry(),a=[];for(let i=0;i<n;i++)a.push(cx+(Math.random()-.5)*vw*1.1,-cy+(Math.random()-.5)*vh*1.1,40+Math.random()*vh*.25);g.setAttribute('position',new T.Float32BufferAttribute(a,3));
+ const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),q=x.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,240,190,1)');q.addColorStop(.18,'rgba(255,214,120,.75)');q.addColorStop(1,'rgba(255,190,80,0)');x.fillStyle=q;x.fillRect(0,0,64,64);
+ const t=new T.CanvasTexture(c),m=new T.PointsMaterial({size:Math.min(vw,vh)*.02,map:t,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.75}),o=new T.Points(g,m),lo=-cy-vh*.55,p=g.attributes.position;
+ return{o,step(k){for(let i=0;i<n;i++){let y=p.getY(i)+vh*.00035*(1+i%4)*k;if(y>lo+vh*1.1)y=lo;p.setY(i,y);p.setX(i,p.getX(i)+Math.sin(y/vh*9+i)*vw*.00012*k)}p.needsUpdate=true},free(){g.dispose();m.dispose();t.dispose()}}}
 function renderer(canvas){const R=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:!canvas});R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.08;R.env=studio(R);return R}
 // Build one piece lying on satin. Repeated parts are drawn as instances, so a necklace is a few dozen draw calls.
-function build(R,{art,c='ruby',m='gold',bg='#5a0d2c',w,h,view,o={},plain=false,wide=1.5,shadow=4096}){
+function build(R,{art,c='ruby',m='gold',bg='#5a0d2c',w,h,view,o={},plain=false,wide=1.5,shadow=4096,dust=0}){
  materials();let seed=7;rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  const S=new T.Scene(),root=new T.Group(),tmp=new T.Group(),mine=[];S.environment=R.env;root.scale.y=-1;S.add(root);cur=tmp;M=m;cordUp=o.cord??170;ART[art](c,o);tmp.updateMatrixWorld(true);
  const sets=new Map(),box=new T.Box3(),keep=new Set(cache.values());
@@ -117,10 +139,12 @@ function build(R,{art,c='ruby',m='gold',bg='#5a0d2c',w,h,view,o={},plain=false,w
  const[cx,cy,vw]=view,vh=vw*h/w,q=Math.max(vw,vh),cam=new T.PerspectiveCamera(16,w/h,q*.2,q*30),d=vh/2/Math.tan(8*Math.PI/180),cz=art==='stack'?130:0;
  const aim=(yaw=0,pitch=0,zoom=1,px=0,py=0,sx=0,sy=0)=>{const X=cx+px-sx*vw/zoom,Y=-cy-py+sy*vh/zoom;cam.position.set(X+Math.sin(yaw)*Math.cos(pitch)*d/zoom,Y+Math.sin(pitch)*d/zoom,cz+Math.cos(yaw)*Math.cos(pitch)*d/zoom);cam.lookAt(X,Y,cz)};aim();
  const L=new T.DirectionalLight('#fff1dd',2.5);L.position.set(cx-q*.5,-cy+q*.75,q*1.25);L.target.position.set(cx,-cy,0);L.castShadow=true;Object.assign(L.shadow.camera,{left:-q*.75,right:q*.75,top:q*.75,bottom:-q*.75,near:1,far:q*4});L.shadow.mapSize.set(shadow,shadow);L.shadow.radius=5;L.shadow.normalBias=.4*q/460;L.shadow.bias=-.0004;S.add(L,L.target);
- if(!plain){const n=wide>2?200:300,g=new T.PlaneGeometry(vw*wide,vh*wide,n,n),p=g.attributes.position,F=o.fold??1;for(let i=0;i<p.count;i++){const x=p.getX(i)/q,y=p.getY(i)/q,u=x*.8+y*.55+.12*Math.sin(y*5+1),e=Math.sin(u*9+Math.sin(x*4)*1.1)*.5+Math.sin(u*17+y*3+2)*.22;p.setZ(i,(e-.75)*q*.02*F)}g.computeVertexNormals();
-  const b=new T.MeshPhysicalMaterial({color:bg,roughness:.55,sheen:.6,sheenRoughness:.35,sheenColor:new T.Color(bg).multiplyScalar(1.5),envMapIntensity:.32}),f=new T.Mesh(g,b);f.position.set(cx,-cy,0);f.receiveShadow=true;S.add(f);mine.push(g,b)}
+ if(!plain){const n=wide>2?200:300,g=new T.PlaneGeometry(vw*wide,vh*wide,n,n),p=g.attributes.position,F=o.fold??1;for(let i=0;i<p.count;i++){const x=p.getX(i)/q,y=p.getY(i)/q,u=x*.8+y*.55+.12*Math.sin(y*5+1),e=Math.sin(u*9+Math.sin(x*4)*1.1)*.5+Math.sin(u*17+y*3+2)*.22;p.setZ(i,(e-.75)*q*.03*F)}g.computeVertexNormals();
+  const uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)/q/TILE+.5,p.getY(i)/q/TILE*.72+.5);
+  const w3=weave(bg,o.thread??.62),b=new T.MeshPhysicalMaterial({map:w3.map,metalness:1,metalnessMap:w3.mr,roughness:1,roughnessMap:w3.mr,bumpMap:w3.bump,bumpScale:q*.0032,sheen:.75,sheenRoughness:.38,sheenColor:new T.Color(bg).multiplyScalar(2),envMapIntensity:.6}),f=new T.Mesh(g,b);f.position.set(cx,-cy,0);f.receiveShadow=true;S.add(f);mine.push(g,b)}
+ const D=dust?motes(cx,cy,vw,vh,dust):null;if(D)S.add(D.o);
  R.shadowMap.needsUpdate=true;
- return{S,cam,aim,cx,cy,free(){mine.forEach(x=>x.dispose());L.shadow.dispose?.();L.dispose()}}}
+ return{S,cam,aim,cx,cy,step(k){D?.step(k)},free(){D?.free();mine.forEach(x=>x.dispose());L.shadow.dispose?.();L.dispose()}}}
 
 // A still picture, used by render/run.js to make the previews
 let still;
@@ -131,13 +155,13 @@ export function shot(j){const{w=900,h=1125,plain,yaw,pitch,zoom,type='image/webp
  b.free();return n.toDataURL(type,.86)}
 
 // A live piece on a canvas. Drag or arrow keys turn it; it only draws while something moves and it is on screen.
-export function live(canvas,first,{sway=0,max=[.75,.6],follow=false,ready}={}){
+export function live(canvas,first,{sway=0,dust=0,max=[.75,.6],follow=false,ready}={}){
  const R=renderer(canvas),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let job=first,b,seen=true,raf=0,x=0,y=0,tx=0,ty=0,z=1,tz=1,t0=0,slow=0,last=0,drag=null,touched=false,gone=false,W=0,H=0,P=[0,0,0,0],G=[0,0,0,0];
  const fit=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h||(w===W&&h===H&&b))return;W=w;H=h;R.setPixelRatio(Math.min(devicePixelRatio||1,w>1500?1.25:1.75));R.setSize(w,h,false);make()};
- const make=()=>{b?.free();b=build(R,{...(typeof job==='function'?job(W,H):job),w:W,h:H,wide:3.4,shadow:2048});wake()};
+ const make=()=>{b?.free();b=build(R,{...(typeof job==='function'?job(W,H):job),w:W,h:H,wide:3.4,shadow:2048,dust:calm?0:dust});wake()};
  const idle=()=>sway&&!calm&&!touched&&slow<8;
- const tick=t=>{raf=0;if(gone||!b||!seen)return;if(last){if(t-last>90)slow++}last=t;t0||=t;const s=idle()?Math.sin((t-t0)/2600)*sway:0;x+=(tx+s-x)*.09;y+=(ty+s*.35-y)*.09;z+=(tz-z)*.1;let mv=0;for(let i=0;i<4;i++){const e=G[i]-P[i];P[i]+=e*.1;mv+=Math.abs(e)*(i<2?.01:1)}b.aim(x,y,z,...P);R.render(b.S,b.cam);if(ready){ready();ready=null}
-  if(idle()||Math.abs(tx+s-x)+Math.abs(ty+s*.35-y)+Math.abs(tz-z)+mv>.0008)wake();else last=0};
+ const tick=t=>{raf=0;if(gone||!b||!seen)return;if(last){if(t-last>90)slow++;b.step(Math.min(3,(t-last)/16))}last=t;t0||=t;const s=idle()?Math.sin((t-t0)/2600)*sway:0;x+=(tx+s-x)*.09;y+=(ty+s*.35-y)*.09;z+=(tz-z)*.1;let mv=0;for(let i=0;i<4;i++){const e=G[i]-P[i];P[i]+=e*.1;mv+=Math.abs(e)*(i<2?.01:1)}b.aim(x,y,z,...P);R.render(b.S,b.cam);if(ready){ready();ready=null}
+  if(idle()||(dust&&!calm&&slow<8)||Math.abs(tx+s-x)+Math.abs(ty+s*.35-y)+Math.abs(tz-z)+mv>.0008)wake();else last=0};
  const wake=()=>{if(!raf&&!gone)raf=requestAnimationFrame(tick)};
  const cl=(v,m)=>Math.max(-m,Math.min(m,v)),turn=(dx,dy)=>{touched=true;tx=cl(tx+dx,max[0]);ty=cl(ty+dy,max[1]);wake()};
  const on=(e,f,o)=>canvas.addEventListener(e,f,o);
