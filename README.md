@@ -29,7 +29,14 @@ Needs Node.js. From the `render` folder:
 npm install
 npm start          # preview at http://localhost:8080
 npm run bundle     # after changing jewel.js
-npm run pictures   # remake the product pictures (also needs Playwright with Chromium)
+npm run export     # write each piece out for the photo renderer
+```
+
+The product pictures are path-traced renders of the same 3D models, made with Blender:
+
+```
+pip install bpy numpy pillow
+python photo.py ../img 26 /tmp/pieces/*.json
 ```
 
 The 3D uses [three.js](https://threejs.org), under the MIT licence in `three.LICENSE.txt`.

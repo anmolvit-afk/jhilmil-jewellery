@@ -4,411 +4,816 @@
 "art": "choker",
 "m": "gold",
 "c": "emerald",
-"bg": "#64091f",
+"bg": "#5e0a22",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "rani-ruby",
 "art": "choker",
 "m": "gold",
 "c": "ruby",
-"bg": "#64091f",
+"bg": "#5e0a22",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "rani-sapphire",
 "art": "choker",
 "m": "gold",
 "c": "sapphire",
-"bg": "#64091f",
+"bg": "#5e0a22",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "jhumri-ruby",
 "art": "jhumka",
 "m": "gold",
 "c": "ruby",
-"bg": "#07382d",
+"bg": "#08362c",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "jhumri-emerald",
 "art": "jhumka",
 "m": "gold",
 "c": "emerald",
-"bg": "#07382d",
+"bg": "#08362c",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "jhumri-sapphire",
 "art": "jhumka",
 "m": "gold",
 "c": "sapphire",
-"bg": "#07382d",
+"bg": "#08362c",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "chuda-ruby",
 "art": "stack",
 "m": "gold",
 "c": "ruby",
-"bg": "#33114a",
+"bg": "#12224a",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "chuda-emerald",
 "art": "stack",
 "m": "gold",
 "c": "emerald",
-"bg": "#33114a",
+"bg": "#12224a",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "chuda-sapphire",
 "art": "stack",
 "m": "gold",
 "c": "sapphire",
-"bg": "#33114a",
+"bg": "#12224a",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "mala-emerald",
 "art": "haar",
 "m": "gold",
 "c": "emerald",
-"bg": "#2f0c26",
+"bg": "#2c1220",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "mala-ruby",
 "art": "haar",
 "m": "gold",
 "c": "ruby",
-"bg": "#2f0c26",
+"bg": "#2c1220",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "mala-polki",
 "art": "haar",
 "m": "gold",
 "c": "polki",
-"bg": "#2f0c26",
+"bg": "#2c1220",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "chand-emerald",
 "art": "chandbali",
 "m": "gold",
 "c": "emerald",
-"bg": "#64091f",
+"bg": "#5e0a22",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "chand-polki",
 "art": "chandbali",
 "m": "gold",
 "c": "polki",
-"bg": "#64091f",
+"bg": "#5e0a22",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "chand-ruby",
 "art": "chandbali",
 "m": "gold",
 "c": "ruby",
-"bg": "#64091f",
+"bg": "#5e0a22",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "tikka-ruby",
 "art": "tikka",
 "m": "gold",
 "c": "ruby",
-"bg": "#07382d",
+"bg": "#08362c",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "tikka-emerald",
 "art": "tikka",
 "m": "gold",
 "c": "emerald",
-"bg": "#07382d",
+"bg": "#08362c",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "tikka-polki",
 "art": "tikka",
 "m": "gold",
 "c": "polki",
-"bg": "#07382d",
+"bg": "#08362c",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "kasu-ruby",
 "art": "kasu",
 "m": "gold",
 "c": "ruby",
-"bg": "#07382d",
+"bg": "#08362c",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "kasu-emerald",
 "art": "kasu",
 "m": "gold",
 "c": "emerald",
-"bg": "#07382d",
+"bg": "#08362c",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "ring-ruby",
 "art": "ring",
 "m": "gold",
 "c": "ruby",
-"bg": "#2f0c26",
+"bg": "#2c1220",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "ring-emerald",
 "art": "ring",
 "m": "gold",
 "c": "emerald",
-"bg": "#2f0c26",
+"bg": "#2c1220",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "ring-sapphire",
 "art": "ring",
 "m": "gold",
 "c": "sapphire",
-"bg": "#2f0c26",
+"bg": "#2c1220",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "oxi-turquoise",
 "art": "jhumka",
 "m": "silver",
 "c": "turquoise",
-"bg": "#33114a",
+"bg": "#12224a",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "oxi-ruby",
 "art": "jhumka",
 "m": "silver",
 "c": "ruby",
-"bg": "#33114a",
+"bg": "#12224a",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "oxi-polki",
 "art": "jhumka",
 "m": "silver",
 "c": "polki",
-"bg": "#33114a",
+"bg": "#12224a",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "kada-polki",
 "art": "kada",
 "m": "gold",
 "c": "polki",
-"bg": "#0f2448",
+"bg": "#12224a",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "kada-emerald",
 "art": "kada",
 "m": "gold",
 "c": "emerald",
-"bg": "#0f2448",
+"bg": "#12224a",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "kada-ruby",
 "art": "kada",
 "m": "gold",
 "c": "ruby",
-"bg": "#0f2448",
+"bg": "#12224a",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "nath-ruby",
 "art": "nath",
 "m": "gold",
 "c": "ruby",
-"bg": "#64091f",
+"bg": "#5e0a22",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "nath-emerald",
 "art": "nath",
 "m": "gold",
 "c": "emerald",
-"bg": "#64091f",
+"bg": "#5e0a22",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "payal-ruby",
 "art": "anklet",
 "m": "silver",
 "c": "ruby",
-"bg": "#07382d",
+"bg": "#08362c",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "payal-turquoise",
 "art": "anklet",
 "m": "silver",
 "c": "turquoise",
-"bg": "#07382d",
+"bg": "#08362c",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "stud-polki",
 "art": "studs",
 "m": "rose",
 "c": "polki",
-"bg": "#2f0c26",
+"bg": "#2c1220",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "stud-ruby",
 "art": "studs",
 "m": "rose",
 "c": "ruby",
-"bg": "#2f0c26",
+"bg": "#2c1220",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "stud-emerald",
 "art": "studs",
 "m": "rose",
 "c": "emerald",
-"bg": "#2f0c26",
+"bg": "#2c1220",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "mela-ruby",
 "art": "boho",
 "m": "silver",
 "c": "ruby",
-"bg": "#64091f",
+"bg": "#5e0a22",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "mela-turquoise",
 "art": "boho",
 "m": "silver",
 "c": "turquoise",
-"bg": "#64091f",
+"bg": "#5e0a22",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "mela-sapphire",
 "art": "boho",
 "m": "silver",
 "c": "sapphire",
-"bg": "#64091f",
+"bg": "#5e0a22",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "set-ruby",
 "art": "set",
 "m": "gold",
 "c": "ruby",
-"bg": "#0f2448",
+"bg": "#12224a",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "set-emerald",
 "art": "set",
 "m": "gold",
 "c": "emerald",
-"bg": "#0f2448",
+"bg": "#12224a",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "set-polki",
 "art": "set",
 "m": "gold",
 "c": "polki",
-"bg": "#0f2448",
+"bg": "#12224a",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "goldpayal-emerald",
 "art": "anklet",
 "m": "gold",
 "c": "emerald",
-"bg": "#33114a",
+"bg": "#12224a",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "goldpayal-ruby",
 "art": "anklet",
 "m": "gold",
 "c": "ruby",
-"bg": "#33114a",
+"bg": "#12224a",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "goldpayal-polki",
 "art": "anklet",
 "m": "gold",
 "c": "polki",
-"bg": "#33114a",
+"bg": "#12224a",
 "w": 800,
-"h": 1000
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "noor-emerald",
+"art": "collar",
+"m": "gold",
+"c": "emerald",
+"bg": "#5e0a22",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "noor-ruby",
+"art": "collar",
+"m": "gold",
+"c": "ruby",
+"bg": "#5e0a22",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "noor-blush",
+"art": "collar",
+"m": "gold",
+"c": "blush",
+"bg": "#5e0a22",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "aamra-ruby",
+"art": "mango",
+"m": "gold",
+"c": "ruby",
+"bg": "#08362c",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "aamra-emerald",
+"art": "mango",
+"m": "gold",
+"c": "emerald",
+"bg": "#08362c",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "aamra-polki",
+"art": "mango",
+"m": "gold",
+"c": "polki",
+"bg": "#08362c",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "saat-ruby",
+"art": "mangalsutra",
+"m": "gold",
+"c": "ruby",
+"bg": "#2c1220",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "saat-emerald",
+"art": "mangalsutra",
+"m": "gold",
+"c": "emerald",
+"bg": "#2c1220",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "saat-polki",
+"art": "mangalsutra",
+"m": "gold",
+"c": "polki",
+"bg": "#2c1220",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "naaz-sapphire",
+"art": "pendant",
+"m": "rose",
+"c": "sapphire",
+"bg": "#12224a",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "naaz-amethyst",
+"art": "pendant",
+"m": "rose",
+"c": "amethyst",
+"bg": "#12224a",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "naaz-blush",
+"art": "pendant",
+"m": "rose",
+"c": "blush",
+"bg": "#12224a",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "teen-ruby",
+"art": "tier",
+"m": "gold",
+"c": "ruby",
+"bg": "#08362c",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "teen-blush",
+"art": "tier",
+"m": "gold",
+"c": "blush",
+"bg": "#08362c",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "teen-emerald",
+"art": "tier",
+"m": "gold",
+"c": "emerald",
+"bg": "#08362c",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "baali-emerald",
+"art": "hoop",
+"m": "gold",
+"c": "emerald",
+"bg": "#12224a",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "baali-ruby",
+"art": "hoop",
+"m": "gold",
+"c": "ruby",
+"bg": "#12224a",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "baali-amethyst",
+"art": "hoop",
+"m": "gold",
+"c": "amethyst",
+"bg": "#12224a",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "chooda-ruby",
+"art": "choora",
+"m": "gold",
+"c": "ruby",
+"bg": "#12224a",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "chooda-emerald",
+"art": "choora",
+"m": "gold",
+"c": "emerald",
+"bg": "#12224a",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "chooda-polki",
+"art": "choora",
+"m": "gold",
+"c": "polki",
+"bg": "#12224a",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "moti-blush",
+"art": "pearls",
+"m": "gold",
+"c": "blush",
+"bg": "#08362c",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "moti-emerald",
+"art": "pearls",
+"m": "gold",
+"c": "emerald",
+"bg": "#08362c",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "moti-ruby",
+"art": "pearls",
+"m": "gold",
+"c": "ruby",
+"bg": "#08362c",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "begum-emerald",
+"art": "halo",
+"m": "gold",
+"c": "emerald",
+"bg": "#2c1220",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "begum-sapphire",
+"art": "halo",
+"m": "gold",
+"c": "sapphire",
+"bg": "#2c1220",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "begum-amethyst",
+"art": "halo",
+"m": "gold",
+"c": "amethyst",
+"bg": "#2c1220",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "haath-ruby",
+"art": "haath",
+"m": "gold",
+"c": "ruby",
+"bg": "#08362c",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "haath-emerald",
+"art": "haath",
+"m": "gold",
+"c": "emerald",
+"bg": "#08362c",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "haath-blush",
+"art": "haath",
+"m": "gold",
+"c": "blush",
+"bg": "#08362c",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "matha-emerald",
+"art": "matha",
+"m": "gold",
+"c": "emerald",
+"bg": "#5e0a22",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "matha-ruby",
+"art": "matha",
+"m": "gold",
+"c": "ruby",
+"bg": "#5e0a22",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "matha-polki",
+"art": "matha",
+"m": "gold",
+"c": "polki",
+"bg": "#5e0a22",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "passa-ruby",
+"art": "passa",
+"m": "gold",
+"c": "ruby",
+"bg": "#12224a",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "passa-emerald",
+"art": "passa",
+"m": "gold",
+"c": "emerald",
+"bg": "#12224a",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
+},
+{
+"name": "passa-sapphire",
+"art": "passa",
+"m": "gold",
+"c": "sapphire",
+"bg": "#12224a",
+"w": 800,
+"h": 1000,
+"tilt": -0.28
 },
 {
 "name": "hero-wide",
 "art": "hero",
 "c": "emerald",
-"bg": "#64091f",
+"bg": "#5e0a22",
 "w": 1920,
 "h": 900,
 "view": [
@@ -420,15 +825,14 @@
 "w": 1920,
 "h": 900,
 "k": 1.40625,
-"fold": 0.6,
-"thread": 0.4
+"fold": 0.8
 }
 },
 {
 "name": "hero-square",
 "art": "hero",
 "c": "emerald",
-"bg": "#64091f",
+"bg": "#5e0a22",
 "w": 1000,
 "h": 860,
 "view": [
@@ -440,15 +844,14 @@
 "w": 1000,
 "h": 860,
 "k": 1.0,
-"fold": 0.6,
-"thread": 0.4
+"fold": 0.8
 }
 },
 {
 "name": "hero-tall",
 "art": "hero",
 "c": "emerald",
-"bg": "#64091f",
+"bg": "#5e0a22",
 "w": 800,
 "h": 1400,
 "view": [
@@ -460,23 +863,23 @@
 "w": 800,
 "h": 1400,
 "k": 0.8,
-"fold": 0.6,
-"thread": 0.4
+"fold": 0.8
 }
 },
 {
 "name": "bridal",
 "art": "set",
 "c": "ruby",
-"bg": "#4a0716",
+"bg": "#5e0a22",
 "w": 1100,
-"h": 1100
+"h": 1100,
+"tilt": -0.28
 },
 {
 "name": "detail",
 "art": "chandbali",
 "c": "emerald",
-"bg": "#07382d",
+"bg": "#08362c",
 "w": 1200,
 "h": 1100,
 "view": [
@@ -505,7 +908,7 @@
 "name": "tour",
 "art": "jhumka",
 "c": "ruby",
-"bg": "#07382d",
+"bg": "#08362c",
 "w": 1600,
 "h": 900,
 "view": [
