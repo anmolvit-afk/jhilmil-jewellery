@@ -1,0 +1,151 @@
+// 3D jewellery models. Coordinates match a 400 x 400 board, y down, z towards the viewer.
+import * as T from './three.module.min.js';
+const GEM={ruby:['#c4002f','#5a0010'],emerald:['#00894a','#003a1c'],sapphire:['#1440c8','#04104a'],turquoise:['#12a8a0','#04504e'],polki:['#f3ead9','#4a3f30']};
+const METAL={gold:['#e3a93c',.2],silver:['#8f959d',.32],rose:['#dc8e72',.22]};
+let cur,M,mats,rnd;
+const cache=new Map(),memo=(k,f)=>{if(!cache.has(k))cache.set(k,f());return cache.get(k)};
+const metal=()=>mats[M];
+const add=(g,m,x=0,y=0,z=0,s)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);if(s)o.scale.set(...s);o.castShadow=o.receiveShadow=true;cur.add(o);return o};
+const at=(x,y,f,a=0,k=1,z=0)=>{const g=new T.Group(),p=cur;g.position.set(x,y,z);g.rotation.z=a*Math.PI/180;g.scale.setScalar(k);p.add(g);cur=g;f(g);cur=p;return g};
+const ball=()=>memo('ball',()=>new T.SphereGeometry(1,28,20)),ballS=()=>memo('ballS',()=>new T.SphereGeometry(1,12,8));
+const bead=(x,y,r,z=r)=>add(r<3?ballS():ball(),metal(),x,y,z,[r,r,r]);
+const pearl=(x,y,r,z=r)=>{const o=add(ball(),mats.pearl,x,y,z,[r,r*(.95+rnd()*.07),r]);o.rotation.z=rnd()*3};
+const circ=n=>Array.from({length:n},(_,i)=>[Math.cos(i/n*2*Math.PI),Math.sin(i/n*2*Math.PI)]);
+const tearPts=n=>{const s=new T.Shape();s.moveTo(0,-1);s.bezierCurveTo(.2,-.5,.62,-.1,.62,.35);s.absarc(0,.35,.62,0,Math.PI,false);s.bezierCurveTo(-.62,-.1,-.2,-.5,0,-1);return s.getSpacedPoints(n).slice(0,-1).map(p=>[p.x,p.y])};
+// Faceted cut. Each facet's normal is nudged so neighbours catch different lights, as cut glass does.
+const cut=(pts,cy=0)=>{const n=pts.length,v=[],nn=[],R=(k,z,o)=>pts.map((p,i)=>{const q=pts[(i+1)%n],x=o?(p[0]+q[0])/2:p[0],y=o?(p[1]+q[1])/2:p[1];return[x*k,(y-cy)*k+cy,z]});
+ let sd=11;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647-.5;
+ const a=R(1,0,0),b=R(.86,.26,1),c=R(.66,.4,0),d=R(.4,.47,1),t=[0,cy,.5],A=new T.Vector3(),B=new T.Vector3(),C=new T.Vector3();
+ const f=(p,q,r,w=.5)=>{A.set(...p);B.set(...q);C.set(...r);const N=B.clone().sub(A).cross(C.clone().sub(A));if(N.z<0){[q,r]=[r,q];N.negate()}N.normalize();N.x+=rn()*w;N.y+=rn()*w;N.normalize();v.push(...p,...q,...r);for(let i=0;i<3;i++)nn.push(N.x,N.y,N.z)};
+ for(let i=0;i<n;i++){const j=(i+1)%n;f(a[i],a[j],b[i]);f(b[i],a[j],b[j]);f(b[i],b[j],c[j],.8);f(b[i],c[j],c[i],.8);f(c[i],c[j],d[i],.9);f(d[i],c[j],d[j],.9);f(d[i],d[j],t,1)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('normal',new T.Float32BufferAttribute(nn,3));return g};
+const bezel=pts=>{const s=new T.Shape(pts.map(p=>new T.Vector2(...p)));return new T.ExtrudeGeometry(s,{depth:.28,bevelEnabled:true,bevelThickness:.12,bevelSize:.1,bevelOffset:-.1,bevelSegments:4})};
+const rim=pts=>new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(p[0],p[1],0)),true),pts.length*2,.055,8,true);
+const C32=circ(40),T44=tearPts(48);
+const stone=(x,y,rx,ry,c,a=0,z=0)=>at(x,y,()=>{const k=Math.min(rx,ry)*.26+1,m=Math.min(rx,ry);
+ add(memo('bzc',()=>bezel(C32)),metal(),0,0,0,[rx+k,ry+k,m]);add(memo('rmc',()=>rim(C32)),metal(),0,0,m*.42,[rx+k*.45,ry+k*.45,m*1.6]);
+ add(memo('gmc',()=>cut(circ(12))),mats[c],0,0,m*.4,[rx*.98,ry*.98,m*1.1])},a,1,z);
+const drop=(x,y,h,c,a=0,z=0)=>at(x,y,()=>{add(memo('bzt',()=>bezel(T44)),metal(),0,0,0,[h,h,h*.55]);
+ add(memo('rmt',()=>rim(T44)),metal(),0,h*.05,h*.23,[h*.83,h*.83,h*.8]);
+ add(memo('gmt',()=>cut(tearPts(16),.2)),mats[c],0,h*.07,h*.22,[h*.76,h*.76,h*.55])},a,1,z);
+const flower=(x,y,r,n,c,c2=c,z=0)=>at(x,y,()=>{add(memo('disc',()=>bezel(C32)),metal(),0,0,0,[r*.68,r*.68,r*.25]);
+ for(let i=0;i<n;i++){const d=i*360/n,t=d*Math.PI/180,u=t+Math.PI/n;bead(-Math.sin(u)*r*.86,Math.cos(u)*r*.86,r*.075);const h=r*Math.min(.46,2.9/n);drop(-Math.sin(t)*r*.62,Math.cos(t)*r*.62,h,c,d,r*.08)}
+ for(let i=0;i<20;i++){const u=i*Math.PI/10;bead(Math.cos(u)*r*.33,Math.sin(u)*r*.33,r*.03,r*.27)}
+ stone(0,0,r*.23,r*.23,c2,0,r*.12)},0,1,z);
+const along=(cx,cy,rx,ry,a0,a1,step,f)=>{const p=[];let L=0;for(let i=0;i<=600;i++){const t=(a0+(a1-a0)*i/600)*Math.PI/180,x=cx+Math.sin(t)*rx,y=cy+Math.cos(t)*ry;if(i)L+=Math.hypot(x-p[i-1].x,y-p[i-1].y);p.push({x,y,L,a:-Math.atan2(Math.sin(t)/rx,Math.cos(t)/ry)*180/Math.PI})}
+ const n=Math.max(2,Math.round(L/step/2)*2);let j=0;for(let i=0;i<=n;i++){while(j<600&&p[j].L<L*i/n)j++;f(p[j].x,p[j].y,p[j].a,i-n/2)}};
+const off=(x,y,a,d)=>{const t=a*Math.PI/180;return[x-Math.sin(t)*d,y+Math.cos(t)*d]};
+const tube=(pts,r,m=metal(),closed=false)=>add(new T.TubeGeometry(new T.CatmullRomCurve3(pts,closed),Math.max(60,pts.length*5),r,10,closed),m);
+const rope=(pts,r)=>{const c=new T.CatmullRomCurve3(pts),n=260,L=c.getLength();for(const o of[0,Math.PI]){const q=[];for(let i=0;i<=n;i++){const p=c.getPointAt(i/n),t=c.getTangentAt(i/n),a=o+i/n*L/r*.55,nx=-t.y,ny=t.x;q.push(new T.Vector3(p.x+nx*Math.cos(a)*r*.55,p.y+ny*Math.cos(a)*r*.55,p.z+r+Math.sin(a)*r*.55))}add(new T.TubeGeometry(new T.CatmullRomCurve3(q),n*2,r*.62,7),metal()).userData.skip=1}};
+const V=(x,y,z=0)=>new T.Vector3(x,y,z);
+let cordUp=170;
+const cord=(x,y)=>{for(const s of[-1,1])rope(Array.from({length:16},(_,i)=>{const t=i/15;return V(200+s*(x*(1-t*t*.45)),y-(y+cordUp)*t)}),2.6)};
+const bell=(x,y,r,a=0,z=0)=>at(x,y,()=>{bead(0,0,r);const t=add(memo('tor',()=>new T.TorusGeometry(1,.1,8,40)),metal(),0,r*.25,r,[r*1.02,r*1.02,r]);t.rotation.x=Math.PI/2;bead(0,-r*1.05,r*.3,r)},a,1,z);
+const ringPts=(cx,cy,rx,ry,z)=>Array.from({length:60},(_,i)=>V(cx+Math.cos(i*Math.PI/30)*rx,cy+Math.sin(i*Math.PI/30)*ry,z));
+const jhumka=(x,y,k,c,z=0)=>at(x,y,()=>{bead(0,36,5.5,10);
+ // dome of revolution, flattened a little front to back
+ const P=[[4,40],[14,42],[26,49],[36,61],[42,76],[45,92],[46,98]],D=.62;
+ add(memo('dome',()=>new T.LatheGeometry(new T.CatmullRomCurve3(P.map(p=>V(...p))).getPoints(40).map(p=>new T.Vector2(p.x,p.y)),72)),mats[M+'2'],0,0,18,[1,1,D]);
+ const cu=new T.CatmullRomCurve3(P.map(p=>V(...p)));
+ for(let q=0;q<9;q++){const t=(q-4)*20*Math.PI/180;for(let i=1;i<20;i++){const p=cu.getPoint(i/20);bead(Math.sin(t)*p.x*1.01,p.y,1.15,18+Math.cos(t)*p.x*D*1.01)}}
+ for(let i=0;i<5;i++){const t=(i-2)*.42;const o=at(Math.sin(t)*40,79,()=>drop(0,0,10.5,c),(i-2)*-7,1,18+Math.cos(t)*40*D-1);o.rotation.y=-t*-.8}
+ const b=add(memo('band',()=>new T.CylinderGeometry(48,48,14,72,1,true)),metal(),0,100,18,[1,1,D]);b.material=mats[M+'D'];
+ for(const yy of[93,107]){const t=add(memo('bt',()=>new T.TorusGeometry(48.5,1.7,10,90)),metal(),0,yy,18,[1,1,D]);t.rotation.x=Math.PI/2;t.scale.set(1,D,1)}
+ for(let i=-5;i<=5;i++){const t=i*.27,o=at(Math.sin(t)*48,100,()=>stone(0,0,3.6,3.9,i%2?'polki':c),0,1,18+Math.cos(t)*48*D-.5);o.rotation.y=t*.9}
+ for(let i=-6;i<=6;i++){const t=i*.225,X=Math.sin(t)*47,Z=18+Math.cos(t)*47*D-3;bead(X,111,2,Z);pearl(X,118.5,5.2,Z)}
+ flower(0,0,31,8,c,'polki',4)},0,k,z);
+const extr=(s,d,b)=>new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:5,curveSegments:64});
+const cres=(R,cy,r,hy)=>{const s=new T.Shape();s.absarc(0,cy,R,0,Math.PI*2);const h=new T.Path();h.absarc(0,hy,r,0,Math.PI*2);s.holes.push(h);return s};
+const loop=(cy,r,z,b,n)=>{for(let i=0;i<n;i++){const t=i*2*Math.PI/n;bead(Math.cos(t)*r,cy+Math.sin(t)*r,b,z)}};
+const chand=(x,y,k,c,z=0)=>at(x,y,()=>{bead(0,36,5.5,8);along(0,92,63,63,-106,106,12.4,(x,y,a)=>{const q=off(x,y,a,8.5);bead(x,y,2.4,4);pearl(...q,5.4,5)});
+ add(memo('cres',()=>extr(cres(58,92,34,76),6,2)),mats[M+'D']);loop(92,56,9,1.5,96);loop(76,36,9,1.3,70);
+ along(0,86,46,49,-118,118,14.5,(x,y,a,i)=>i%2?stone(x,y,3.6,3.6,'polki',0,7):drop(x,y,10.5,c,a,7));
+ drop(0,72,19,c,0,3);pearl(0,97,6,6);flower(0,4,32,8,'polki',c,3)},0,k,z);
+const choker=(c,cy=50,rx=140,ry=190)=>{cord(rx*.985,cy+30);
+ along(200,cy,rx+29,ry+33,-73,73,11.4,(x,y)=>pearl(x,y,5.2));
+ along(200,cy,rx+12,ry+14,-77,77,22,(x,y,a,i)=>drop(x,y,17,i%2?c:'polki',a,3));
+ along(200,cy,rx-9,ry-9,-79,79,17.6,(x,y,a,i)=>stone(x,y,6.6,7.2,i%2?'polki':c,a,3));
+ along(200,cy,rx-21,ry-22,-80,80,5,(x,y)=>bead(x,y,2.2,4));along(200,cy,rx-28,ry-29,-80,80,8.8,(x,y)=>pearl(x,y,4.2))};
+const band=(R,h,t)=>{const p=[[R-t,-h/2],[R,-h/2],[R+t*.5,-h*.36],[R+t*.35,0],[R+t*.5,h*.36],[R,h/2],[R-t,h/2],[R-t,-h/2]].map(p=>new T.Vector2(...p));return new T.LatheGeometry(p,140)};
+const kada=(x,y,R,c,z)=>at(x,y,()=>{tube(ringPts(0,0,R,R,9),13).scale.z=.75;for(const d of[-11,11])along(0,0,R+d,R+d,-180,178,4.6,(x,y)=>bead(x,y,2,12.5));along(0,0,R,R,-180,168,20.5,(x,y,a,i)=>stone(x,y,7.6,8,i%2?c:'polki',a,12))},0,1,z);
+const ART={
+ choker:c=>{choker(c);drop(200,302,27,c,0,4);pearl(200,336,7)},
+ haar:c=>{cord(118,60);[0,17,34].forEach((d,k)=>along(200,60,118-d,235-d*1.5,-88,88,10.6,(x,y,a,i)=>i%6?pearl(x,y,5.1):bead(x,y,5.6)));flower(200,302,58,10,c,'polki',6);pearl(180,368,5);pearl(220,368,5);drop(200,374,18,c)},
+ kasu:c=>{cord(146,66);along(200,60,166,239,-84,84,22,(x,y,a)=>drop(x,y,12,c,a));along(200,60,142,212,-86,86,19,(x,y,a,i)=>at(x,y,()=>{const o=add(memo('coin',()=>new T.CylinderGeometry(16.5,16.5,3,48)),mats[M+'D'],0,0,5);o.rotation.x=Math.PI/2-.12;loop(0,15,7.2,1,34);tube(ringPts(0,0,11.5,11.5,7),.6,metal(),true);const l=[[0,-7],[4,-1],[0,7],[-4,-1]];for(const s of[-1,0,1])at(0,2,()=>add(ball(),metal(),0,-3,7,[2.2,5.5,1.6]),s*48)},a,1,(i&1)*1.6));along(200,60,122,190,-87,87,9,(x,y)=>bead(x,y,4.4));flower(200,276,38,8,c,c,9)},
+ boho:c=>{cord(132,56);along(200,50,134,196,-86,86,12.6,(x,y,a,i)=>i%3?bead(x,y,5.6):stone(x,y,6.4,6.4,c,0,2));along(200,50,150,214,-62,62,22,(x,y,a)=>bell(...off(x,y,a,3),6.4,a));at(200,276,()=>{add(extr(cres(62,10,37,-10),6,2),mats[M+'D']);loop(10,60,9,1.6,96);loop(-10,39,9,1.4,70);along(0,3,49,54,-112,112,16,(x,y,a,i)=>i%2?bead(x,y,3.6,10):stone(x,y,6.2,6.2,c,0,7));along(0,10,71,71,-74,74,17.5,(x,y,a)=>bell(x,y,6.4,a));flower(0,-12,27,8,c,c,2)},0,1,4)},
+ set:c=>{choker(c,64,140,196);drop(200,322,27,c,0,4);pearl(200,356,7);jhumka(152,72,.84,c);jhumka(248,72,.84,c)},
+ jhumka:c=>{jhumka(112,112,1.6,c);jhumka(288,112,1.6,c)},
+ chandbali:c=>{chand(106,96,1.3,c);chand(294,96,1.3,c)},
+ studs:c=>{flower(128,152,88,8,c,'polki');flower(280,256,88,8,c,'polki')},
+ stack:c=>{const g=at(200,205,()=>{for(let k=0;k<6;k++)at(0,(k-2.5)*31,()=>{const wide=k%3!=1,h=wide?25:15,R=132+(k*7%5);add(band(R,h,5),wide?metal():mats[M+'2']);if(wide)for(const s of[-1,1])for(let i=0;i<150;i++){const t=i*Math.PI/75;bead(Math.sin(t)*(R+3),s*h*.42,1.7,Math.cos(t)*(R+3))}
+  if(wide)for(let i=0;i<44;i++){const t=(i-22)*Math.PI/22;const o=at(Math.sin(t)*(R+1),0,()=>stone(0,0,5.8,6.8,i%2?'polki':c),0,1,Math.cos(t)*(R+1));o.rotation.y=t}else for(let i=0;i<90;i++){const t=i*Math.PI/45;bead(Math.sin(t)*(R+3),0,2.4,Math.cos(t)*(R+2))}});},0,1,150);g.rotation.x=.36},
+ kada:c=>{kada(150,152,98,c,0);kada(250,250,98,c,20)},
+ kada1:c=>kada(200,200,150,c,0),
+ ring:c=>{const g=at(200,268,()=>{const t=tube(ringPts(0,0,84,88,0),10,metal(),true);},0,1,30);g.rotation.y=.3;at(200,138,()=>{along(0,0,82,82,-180,172,14.5,(x,y)=>pearl(x,y,6.2));flower(0,0,88,8,c,'polki',2)},0,1,26)},
+ tikka:c=>{let i=0;for(let y=-30;y<150;y+=11)i++%3?bead(200,y,4.6):pearl(200,y,6);along(200,226,84,84,-104,104,15,(x,y)=>pearl(x,y,6.8));flower(200,224,84,10,c,'polki',2);bead(200,320,6);drop(200,350,28,c,0,2)},
+ nath:c=>{for(let i=0;i<=20;i++){const t=i/16;pearl(262*(1-t)**2+2*(1-t)*t*330+t*t*408,96*(1-t)**2+2*(1-t)*t*60+t*t*96,5.4)}tube(ringPts(190,210,122,122,5),4,metal(),true);along(190,210,136,136,-90,54,13,(x,y)=>pearl(x,y,5.8));along(190,210,121,121,-92,56,20,(x,y,a,i)=>i%2?stone(x,y,6.6,6.6,'polki',0,5):drop(x,y,15,c,a,5));flower(100,292,37,8,c,'polki',7)},
+ anklet:c=>{for(const y of[104,232]){along(200,y-60,172,118,-86,86,10,(x,y)=>bead(x,y,4.7));along(200,y-60,172,134,-76,76,19.5,(x,y,a,i)=>i%2?bell(...off(x,y,a,8),7,a):drop(...off(x,y,a,3),14,c,a,2));stone(200,y+58,13,13,c,0,5)}},
+ // Extra arrangements for the social posts
+ none:()=>{},
+ flower:c=>flower(200,200,120,8,c,'polki'),
+ rings:()=>[['ruby',20,100],['emerald',200,100],['sapphire',110,262]].forEach(([c,x,y])=>at(x-10,y,()=>ART.ring(c),0,.5)),
+ cover:c=>{for(const x of[-215,-75,475,615])jhumka(x,82,1.3,c)},
+ // Hero: a necklace that fills a w x h board, leaving the middle free for words
+ hero:(c,o)=>{const{w,h,k}=o,cx=w/2,cy=-90*k,rx=w/2+2*k,ry=h-205*k-cy-20*k,row=(d,s,f)=>along(cx,cy,rx+d*k,ry+d*k,-96,96,s*k,f);
+  row(104,14.6,(x,y)=>pearl(x,y,7*k));row(72,41,(x,y,a,i)=>drop(x,y,32*k,i%2?'polki':c,a,3*k));row(29,31,(x,y,a,i)=>stone(x,y,11.6*k,13.4*k,i%2?c:'polki',a,3*k));row(6,8.4,(x,y)=>bead(x,y,3.8*k,5*k));row(-8,14.4,(x,y)=>pearl(x,y,7*k));
+  flower(cx,cy+ry+62*k,90*k,10,c,'polki',14*k);pearl(cx-24*k,cy+ry+158*k,8*k);pearl(cx+24*k,cy+ry+158*k,8*k);drop(cx,cy+ry+180*k,32*k,c,0,4*k)}
+};
+
+function studio(r){const s=new T.Scene(),box=(x,y,z,w,h,i,c='#fff')=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};
+ s.add(new T.Mesh(new T.SphereGeometry(20,32,16),new T.MeshBasicMaterial({color:'#33271f',side:T.BackSide})));
+ box(-7,8,7,7,5,10,'#fff4e2');box(9,2,5,2.2,9,6,'#ffeeda');box(0,-10,5,9,2,2.8,'#ffd9c0');box(2,3,12,3,3,2.6);box(-10,-3,3,2,6,2.5,'#e8eeff');
+ for(let i=0;i<14;i++)box(Math.cos(i*2.4)*(3+i*.5),Math.sin(i*2.4)*(3+i*.5),11-i*.4,.55,.55,18);
+ const g=new T.PMREMGenerator(r),t=g.fromScene(s,.012).texture;g.dispose();return t}
+function materials(){if(mats)return;
+ mats={pearl:new T.MeshPhysicalMaterial({color:'#d8c8be',roughness:.26,clearcoat:.8,clearcoatRoughness:.1,sheen:.35,sheenColor:new T.Color('#ffc9d2'),iridescence:.4,envMapIntensity:.8})};
+ for(const[k,v]of Object.entries(METAL)){const f=(c,r,e,side)=>new T.MeshStandardMaterial({color:c,metalness:1,roughness:r,envMapIntensity:e,side});mats[k]=f(v[0],v[1],1.4,T.FrontSide);mats[k+'2']=f(v[0],v[1]+.1,1.3,T.DoubleSide);mats[k+'D']=f(new T.Color(v[0]).multiplyScalar(.76),v[1]+.18,1.2,T.DoubleSide)}
+ for(const[k,v]of Object.entries(GEM)){const p=k==='polki';mats[k]=new T.MeshPhysicalMaterial({color:v[0],emissive:v[1],emissiveIntensity:p?.25:.4,metalness:p?.25:.7,roughness:.08,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:p?1.2:2.1})}}
+function renderer(canvas){const R=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:!canvas});R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.08;R.env=studio(R);return R}
+// Build one piece lying on satin. Repeated parts are drawn as instances, so a necklace is a few dozen draw calls.
+function build(R,{art,c='ruby',m='gold',bg='#5a0d2c',w,h,view,o={},plain=false,wide=1.5,shadow=4096}){
+ materials();let seed=7;rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const S=new T.Scene(),root=new T.Group(),tmp=new T.Group(),mine=[];S.environment=R.env;root.scale.y=-1;S.add(root);cur=tmp;M=m;cordUp=o.cord??170;ART[art](c,o);tmp.updateMatrixWorld(true);
+ const sets=new Map(),box=new T.Box3(),keep=new Set(cache.values());
+ tmp.traverse(q=>{if(!q.isMesh)return;if(!q.userData.skip)box.expandByObject(q);const k=q.geometry.id+'_'+q.material.id;(sets.get(k)||sets.set(k,[]).get(k)).push(q)});
+ for(const l of sets.values()){const I=new T.InstancedMesh(l[0].geometry,l[0].material,l.length);l.forEach((q,i)=>I.setMatrixAt(i,q.matrixWorld));I.castShadow=I.receiveShadow=true;I.frustumCulled=false;root.add(I);mine.push(I);if(!keep.has(l[0].geometry))mine.push(l[0].geometry)}
+ if(!view){const b=box.max.x-box.min.x,t=box.max.y-box.min.y;view=[(box.min.x+box.max.x)/2,(box.min.y+box.max.y)/2,Math.max(b*1.17,t*1.2*w/h)]}
+ const[cx,cy,vw]=view,vh=vw*h/w,q=Math.max(vw,vh),cam=new T.PerspectiveCamera(16,w/h,q*.2,q*30),d=vh/2/Math.tan(8*Math.PI/180),cz=art==='stack'?130:0;
+ const aim=(yaw=0,pitch=0,zoom=1,px=0,py=0,sx=0,sy=0)=>{const X=cx+px-sx*vw/zoom,Y=-cy-py+sy*vh/zoom;cam.position.set(X+Math.sin(yaw)*Math.cos(pitch)*d/zoom,Y+Math.sin(pitch)*d/zoom,cz+Math.cos(yaw)*Math.cos(pitch)*d/zoom);cam.lookAt(X,Y,cz)};aim();
+ const L=new T.DirectionalLight('#fff1dd',2.5);L.position.set(cx-q*.5,-cy+q*.75,q*1.25);L.target.position.set(cx,-cy,0);L.castShadow=true;Object.assign(L.shadow.camera,{left:-q*.75,right:q*.75,top:q*.75,bottom:-q*.75,near:1,far:q*4});L.shadow.mapSize.set(shadow,shadow);L.shadow.radius=5;L.shadow.normalBias=.4*q/460;L.shadow.bias=-.0004;S.add(L,L.target);
+ if(!plain){const n=wide>2?200:300,g=new T.PlaneGeometry(vw*wide,vh*wide,n,n),p=g.attributes.position,F=o.fold??1;for(let i=0;i<p.count;i++){const x=p.getX(i)/q,y=p.getY(i)/q,u=x*.8+y*.55+.12*Math.sin(y*5+1),e=Math.sin(u*9+Math.sin(x*4)*1.1)*.5+Math.sin(u*17+y*3+2)*.22;p.setZ(i,(e-.75)*q*.02*F)}g.computeVertexNormals();
+  const b=new T.MeshPhysicalMaterial({color:bg,roughness:.55,sheen:.6,sheenRoughness:.35,sheenColor:new T.Color(bg).multiplyScalar(1.5),envMapIntensity:.32}),f=new T.Mesh(g,b);f.position.set(cx,-cy,0);f.receiveShadow=true;S.add(f);mine.push(g,b)}
+ R.shadowMap.needsUpdate=true;
+ return{S,cam,aim,cx,cy,free(){mine.forEach(x=>x.dispose());L.shadow.dispose?.();L.dispose()}}}
+
+// A still picture, used by render/run.js to make the previews
+let still;
+export function shot(j){const{w=900,h=1125,plain,yaw,pitch,zoom,type='image/webp'}=j;still||=renderer();const b=build(still,{...j,w,h});b.aim(yaw,pitch,zoom);
+ still.setSize(w*2,h*2,false);still.render(b.S,b.cam);
+ const n=document.createElement('canvas');n.width=w;n.height=h;const x=n.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(still.domElement,0,0,w,h);
+ if(!plain){const v=x.createRadialGradient(w*.45,h*.4,Math.min(w,h)*.3,w/2,h/2,Math.hypot(w,h)*.6);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(8,0,4,.45)');x.fillStyle=v;x.fillRect(0,0,w,h)}
+ b.free();return n.toDataURL(type,.86)}
+
+// A live piece on a canvas. Drag or arrow keys turn it; it only draws while something moves and it is on screen.
+export function live(canvas,first,{sway=0,max=[.75,.6],follow=false,ready}={}){
+ const R=renderer(canvas),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let job=first,b,seen=true,raf=0,x=0,y=0,tx=0,ty=0,z=1,tz=1,t0=0,slow=0,last=0,drag=null,touched=false,gone=false,W=0,H=0,P=[0,0,0,0],G=[0,0,0,0];
+ const fit=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h||(w===W&&h===H&&b))return;W=w;H=h;R.setPixelRatio(Math.min(devicePixelRatio||1,w>1500?1.25:1.75));R.setSize(w,h,false);make()};
+ const make=()=>{b?.free();b=build(R,{...(typeof job==='function'?job(W,H):job),w:W,h:H,wide:3.4,shadow:2048});wake()};
+ const idle=()=>sway&&!calm&&!touched&&slow<8;
+ const tick=t=>{raf=0;if(gone||!b||!seen)return;if(last){if(t-last>90)slow++}last=t;t0||=t;const s=idle()?Math.sin((t-t0)/2600)*sway:0;x+=(tx+s-x)*.09;y+=(ty+s*.35-y)*.09;z+=(tz-z)*.1;let mv=0;for(let i=0;i<4;i++){const e=G[i]-P[i];P[i]+=e*.1;mv+=Math.abs(e)*(i<2?.01:1)}b.aim(x,y,z,...P);R.render(b.S,b.cam);if(ready){ready();ready=null}
+  if(idle()||Math.abs(tx+s-x)+Math.abs(ty+s*.35-y)+Math.abs(tz-z)+mv>.0008)wake();else last=0};
+ const wake=()=>{if(!raf&&!gone)raf=requestAnimationFrame(tick)};
+ const cl=(v,m)=>Math.max(-m,Math.min(m,v)),turn=(dx,dy)=>{touched=true;tx=cl(tx+dx,max[0]);ty=cl(ty+dy,max[1]);wake()};
+ const on=(e,f,o)=>canvas.addEventListener(e,f,o);
+ if(follow){if(matchMedia('(hover:hover)').matches&&!calm)canvas.parentElement.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*-2*max[0];ty=((e.clientY-r.top)/r.height-.5)*max[1];wake()})}
+ else{on('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});on('pointermove',e=>{if(!drag)return;turn(-(e.clientX-drag[0])*.0055,(e.clientY-drag[1])*.0045);drag=[e.clientX,e.clientY]});for(const e of['pointerup','pointercancel'])on(e,()=>drag=null);
+  on('keydown',e=>{const k={ArrowLeft:[.12,0],ArrowRight:[-.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(k){e.preventDefault();turn(...k)}})}
+ const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;last=0;if(seen)wake()});io.observe(canvas);
+ const ro=new ResizeObserver(fit);ro.observe(canvas);fit();
+ return{show(j,r){job=j;ready=r;x=tx=.5;y=ty=0;tx=0;z=tz=1;touched=false;slow=0;W=0;P=[0,0,0,0];G=[0,0,0,0];fit()},
+  // Point the camera: yaw and pitch in radians, zoom, a board position to look at, and a shift as a share of the frame
+  pose({yaw,pitch,zoom,x:bx,y:by,sx,sy,still}){if(yaw!==undefined)tx=yaw;if(pitch!==undefined)ty=pitch;if(zoom)tz=zoom;if(still)touched=true;if(b)G=[bx===undefined?0:bx-b.cx,by===undefined?0:by-b.cy,sx||0,sy||0];wake()},recolour(c){job={...job,c};make()},zoom(v){tz=v;wake()},get zoomed(){return tz>1},stop(){gone=true;io.disconnect();ro.disconnect();b?.free();R.dispose()}}}

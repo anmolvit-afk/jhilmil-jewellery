@@ -1,0 +1,513 @@
+[
+{
+"name": "rani-emerald",
+"art": "choker",
+"m": "gold",
+"c": "emerald",
+"bg": "#5e0b2b",
+"w": 800,
+"h": 1000
+},
+{
+"name": "rani-ruby",
+"art": "choker",
+"m": "gold",
+"c": "ruby",
+"bg": "#5e0b2b",
+"w": 800,
+"h": 1000
+},
+{
+"name": "rani-sapphire",
+"art": "choker",
+"m": "gold",
+"c": "sapphire",
+"bg": "#5e0b2b",
+"w": 800,
+"h": 1000
+},
+{
+"name": "jhumri-ruby",
+"art": "jhumka",
+"m": "gold",
+"c": "ruby",
+"bg": "#07382d",
+"w": 800,
+"h": 1000
+},
+{
+"name": "jhumri-emerald",
+"art": "jhumka",
+"m": "gold",
+"c": "emerald",
+"bg": "#07382d",
+"w": 800,
+"h": 1000
+},
+{
+"name": "jhumri-sapphire",
+"art": "jhumka",
+"m": "gold",
+"c": "sapphire",
+"bg": "#07382d",
+"w": 800,
+"h": 1000
+},
+{
+"name": "chuda-ruby",
+"art": "stack",
+"m": "gold",
+"c": "ruby",
+"bg": "#dcbcc3",
+"w": 800,
+"h": 1000
+},
+{
+"name": "chuda-emerald",
+"art": "stack",
+"m": "gold",
+"c": "emerald",
+"bg": "#dcbcc3",
+"w": 800,
+"h": 1000
+},
+{
+"name": "chuda-sapphire",
+"art": "stack",
+"m": "gold",
+"c": "sapphire",
+"bg": "#dcbcc3",
+"w": 800,
+"h": 1000
+},
+{
+"name": "mala-emerald",
+"art": "haar",
+"m": "gold",
+"c": "emerald",
+"bg": "#2f0c26",
+"w": 800,
+"h": 1000
+},
+{
+"name": "mala-ruby",
+"art": "haar",
+"m": "gold",
+"c": "ruby",
+"bg": "#2f0c26",
+"w": 800,
+"h": 1000
+},
+{
+"name": "mala-polki",
+"art": "haar",
+"m": "gold",
+"c": "polki",
+"bg": "#2f0c26",
+"w": 800,
+"h": 1000
+},
+{
+"name": "chand-emerald",
+"art": "chandbali",
+"m": "gold",
+"c": "emerald",
+"bg": "#5e0b2b",
+"w": 800,
+"h": 1000
+},
+{
+"name": "chand-polki",
+"art": "chandbali",
+"m": "gold",
+"c": "polki",
+"bg": "#5e0b2b",
+"w": 800,
+"h": 1000
+},
+{
+"name": "chand-ruby",
+"art": "chandbali",
+"m": "gold",
+"c": "ruby",
+"bg": "#5e0b2b",
+"w": 800,
+"h": 1000
+},
+{
+"name": "tikka-ruby",
+"art": "tikka",
+"m": "gold",
+"c": "ruby",
+"bg": "#07382d",
+"w": 800,
+"h": 1000
+},
+{
+"name": "tikka-emerald",
+"art": "tikka",
+"m": "gold",
+"c": "emerald",
+"bg": "#07382d",
+"w": 800,
+"h": 1000
+},
+{
+"name": "tikka-polki",
+"art": "tikka",
+"m": "gold",
+"c": "polki",
+"bg": "#07382d",
+"w": 800,
+"h": 1000
+},
+{
+"name": "kasu-ruby",
+"art": "kasu",
+"m": "gold",
+"c": "ruby",
+"bg": "#07382d",
+"w": 800,
+"h": 1000
+},
+{
+"name": "kasu-emerald",
+"art": "kasu",
+"m": "gold",
+"c": "emerald",
+"bg": "#07382d",
+"w": 800,
+"h": 1000
+},
+{
+"name": "ring-ruby",
+"art": "ring",
+"m": "gold",
+"c": "ruby",
+"bg": "#2f0c26",
+"w": 800,
+"h": 1000
+},
+{
+"name": "ring-emerald",
+"art": "ring",
+"m": "gold",
+"c": "emerald",
+"bg": "#2f0c26",
+"w": 800,
+"h": 1000
+},
+{
+"name": "ring-sapphire",
+"art": "ring",
+"m": "gold",
+"c": "sapphire",
+"bg": "#2f0c26",
+"w": 800,
+"h": 1000
+},
+{
+"name": "oxi-turquoise",
+"art": "jhumka",
+"m": "silver",
+"c": "turquoise",
+"bg": "#dcbcc3",
+"w": 800,
+"h": 1000
+},
+{
+"name": "oxi-ruby",
+"art": "jhumka",
+"m": "silver",
+"c": "ruby",
+"bg": "#dcbcc3",
+"w": 800,
+"h": 1000
+},
+{
+"name": "oxi-polki",
+"art": "jhumka",
+"m": "silver",
+"c": "polki",
+"bg": "#dcbcc3",
+"w": 800,
+"h": 1000
+},
+{
+"name": "kada-polki",
+"art": "kada",
+"m": "gold",
+"c": "polki",
+"bg": "#0f2448",
+"w": 800,
+"h": 1000
+},
+{
+"name": "kada-emerald",
+"art": "kada",
+"m": "gold",
+"c": "emerald",
+"bg": "#0f2448",
+"w": 800,
+"h": 1000
+},
+{
+"name": "kada-ruby",
+"art": "kada",
+"m": "gold",
+"c": "ruby",
+"bg": "#0f2448",
+"w": 800,
+"h": 1000
+},
+{
+"name": "nath-ruby",
+"art": "nath",
+"m": "gold",
+"c": "ruby",
+"bg": "#5e0b2b",
+"w": 800,
+"h": 1000
+},
+{
+"name": "nath-emerald",
+"art": "nath",
+"m": "gold",
+"c": "emerald",
+"bg": "#5e0b2b",
+"w": 800,
+"h": 1000
+},
+{
+"name": "payal-ruby",
+"art": "anklet",
+"m": "silver",
+"c": "ruby",
+"bg": "#07382d",
+"w": 800,
+"h": 1000
+},
+{
+"name": "payal-turquoise",
+"art": "anklet",
+"m": "silver",
+"c": "turquoise",
+"bg": "#07382d",
+"w": 800,
+"h": 1000
+},
+{
+"name": "stud-polki",
+"art": "studs",
+"m": "rose",
+"c": "polki",
+"bg": "#2f0c26",
+"w": 800,
+"h": 1000
+},
+{
+"name": "stud-ruby",
+"art": "studs",
+"m": "rose",
+"c": "ruby",
+"bg": "#2f0c26",
+"w": 800,
+"h": 1000
+},
+{
+"name": "stud-emerald",
+"art": "studs",
+"m": "rose",
+"c": "emerald",
+"bg": "#2f0c26",
+"w": 800,
+"h": 1000
+},
+{
+"name": "mela-ruby",
+"art": "boho",
+"m": "silver",
+"c": "ruby",
+"bg": "#5e0b2b",
+"w": 800,
+"h": 1000
+},
+{
+"name": "mela-turquoise",
+"art": "boho",
+"m": "silver",
+"c": "turquoise",
+"bg": "#5e0b2b",
+"w": 800,
+"h": 1000
+},
+{
+"name": "mela-sapphire",
+"art": "boho",
+"m": "silver",
+"c": "sapphire",
+"bg": "#5e0b2b",
+"w": 800,
+"h": 1000
+},
+{
+"name": "set-ruby",
+"art": "set",
+"m": "gold",
+"c": "ruby",
+"bg": "#0f2448",
+"w": 800,
+"h": 1000
+},
+{
+"name": "set-emerald",
+"art": "set",
+"m": "gold",
+"c": "emerald",
+"bg": "#0f2448",
+"w": 800,
+"h": 1000
+},
+{
+"name": "set-polki",
+"art": "set",
+"m": "gold",
+"c": "polki",
+"bg": "#0f2448",
+"w": 800,
+"h": 1000
+},
+{
+"name": "goldpayal-emerald",
+"art": "anklet",
+"m": "gold",
+"c": "emerald",
+"bg": "#dcbcc3",
+"w": 800,
+"h": 1000
+},
+{
+"name": "goldpayal-ruby",
+"art": "anklet",
+"m": "gold",
+"c": "ruby",
+"bg": "#dcbcc3",
+"w": 800,
+"h": 1000
+},
+{
+"name": "goldpayal-polki",
+"art": "anklet",
+"m": "gold",
+"c": "polki",
+"bg": "#dcbcc3",
+"w": 800,
+"h": 1000
+},
+{
+"name": "hero-wide",
+"art": "hero",
+"c": "emerald",
+"bg": "#5e0b2b",
+"w": 1920,
+"h": 900,
+"view": [
+960.0,
+450.0,
+1920
+],
+"o": {
+"w": 1920,
+"h": 900,
+"k": 1.40625,
+"fold": 0.6
+}
+},
+{
+"name": "hero-square",
+"art": "hero",
+"c": "emerald",
+"bg": "#5e0b2b",
+"w": 1000,
+"h": 860,
+"view": [
+500.0,
+430.0,
+1000
+],
+"o": {
+"w": 1000,
+"h": 860,
+"k": 1.0,
+"fold": 0.6
+}
+},
+{
+"name": "hero-tall",
+"art": "hero",
+"c": "emerald",
+"bg": "#5e0b2b",
+"w": 800,
+"h": 1400,
+"view": [
+400.0,
+700.0,
+800
+],
+"o": {
+"w": 800,
+"h": 1400,
+"k": 0.8,
+"fold": 0.6
+}
+},
+{
+"name": "bridal",
+"art": "set",
+"c": "ruby",
+"bg": "#4a0a22",
+"w": 1100,
+"h": 1100
+},
+{
+"name": "detail",
+"art": "chandbali",
+"c": "emerald",
+"bg": "#07382d",
+"w": 1200,
+"h": 1100,
+"view": [
+112,
+200,
+176
+],
+"yaw": -0.45,
+"pitch": -0.35
+},
+{
+"name": "kada",
+"art": "kada1",
+"c": "ruby",
+"w": 800,
+"h": 800,
+"view": [
+200,
+200,
+400
+],
+"plain": true
+},
+{
+"name": "tour",
+"art": "jhumka",
+"c": "ruby",
+"bg": "#07382d",
+"w": 1600,
+"h": 900,
+"view": [
+92,
+186,
+660
+]
+}
+]

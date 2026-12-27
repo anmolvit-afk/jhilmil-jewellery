@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jhilmil imitation jewellery</title>
+<meta name="claude:search" content="Online shop for Jhilmil, a sample Indian imitation jewellery brand. Turn kundan necklaces, jhumkas, bangles, rings and tikkas in live 3D, change stone colours, find a bangle size, fill a bag and write up an order for WhatsApp. Deep wine, emerald and gold storefront with elegant high-contrast lettering, e-commerce catalogue, artificial jewellery store.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500&family=Bodoni+Moda:opsz,wght@6..96,400..600&display=swap">
+<meta name="description" content="Imitation kundan, temple and oxidised jewellery from ₹249. Turn every piece in 3D and pick your stone colour.">
+<link rel="icon" href="img/icon.png">
+<meta name="theme-color" content="#3b0718">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500&family=Bodoni+Moda:opsz,wght@6..96,400..600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16050d);--ink:light-dark(#26060f,#f9e9ed);--soft:light-dark(#74505b,#c9a3ae);--line:light-dark(#e6d3d8,#47202e);--blush:light-dark(#f8ebee,#270b17);--link:light-dark(#8a1240,#f0a3bb);--rani:#8a1240;--wine:#3b0718;--green:#0a352c;--gold:#e6c57f;--deep:#26060f;--w:1280px;--hh:72px;--show:"Bodoni Moda","Anek Latin",Didot,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Anek Latin","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0;border:0}
+ul,ol{list-style:none}
+h1,h2,.logo,.big{font-family:var(--show);font-weight:400;line-height:1.04;letter-spacing:-.015em;text-wrap:balance;font-variation-settings:"opsz" 26}
+.logo,#care .big{font-weight:500;font-variation-settings:"opsz" 13}
+@media(max-width:700px){h1,h2{font-weight:500;font-variation-settings:"opsz" 18}}
+h2{font-size:clamp(38px,5.4vw,72px)}
+h3{font-size:18px;line-height:1.3;font-weight:500}
+b,dt{font-weight:500}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+svg{display:block}
+.band{padding:clamp(64px,9vw,136px) max(5vw,18px,calc((100vw - var(--w))/2))}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 34px;background:var(--gold);color:var(--deep);font-weight:500;text-decoration:none;transition:background .2s}
+.btn:hover{background:#f6dfa9}
+.btn.wide{width:100%}
+.note{color:var(--soft);font-size:15px}
+
+header{position:sticky;top:0;z-index:5;background:var(--wine);color:#fff;display:flex;align-items:center;gap:clamp(14px,2.6vw,38px);padding:8px max(5vw,18px,calc((100vw - var(--w))/2));min-height:72px}
+.logo{font-size:33px;text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:clamp(14px,2.6vw,38px)}
+header nav a{text-decoration:none;padding:10px 0;font-size:16px}
+header nav a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px;text-decoration-color:var(--gold)}
+header button{min-height:44px;white-space:nowrap;font-size:16px}
+#bagbtn{border:1px solid var(--gold);padding:0 20px}
+@media(max-width:640px){header{flex-wrap:wrap;gap:0 16px;padding-bottom:0}header nav{order:3;width:100%;justify-content:space-between}header nav a{padding:9px 0 12px}html{scroll-padding-top:120px}}
+
+#hero{position:relative;background:radial-gradient(ellipse 60% 62% at 50% 34%,#8f1743,#5d0d2b 55%,var(--wine));color:#fff;height:clamp(620px,90vh,860px);overflow:hidden;text-align:center}
+#hero picture,#hero img,#hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hero img{object-fit:cover;object-position:50% 100%}
+#hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--wine),transparent 22%),radial-gradient(ellipse 75% 80% at 50% 45%,transparent 45%,rgba(30,2,12,.6))}
+canvas{opacity:0;transition:opacity .7s}.on>canvas{opacity:1}
+.stage{position:relative;overflow:hidden}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.stage canvas{cursor:grab;touch-action:pan-y;pointer-events:none}.stage.on canvas{pointer-events:auto}.stage canvas:active{cursor:grabbing}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 48% 44%,transparent 50%,rgba(20,0,8,.38))}
+.stage canvas:focus-visible{outline-offset:-4px}
+.hint,#closer{z-index:1;position:absolute;bottom:14px;color:#fff;background:rgba(30,4,14,.72);padding:9px 16px;font-size:15px;line-height:1.4}
+.hint{left:14px;opacity:0;transition:opacity .5s;pointer-events:none}.on .hint{opacity:1}
+#closer{right:14px;min-height:44px}.stage:not(.on) #closer{display:none}
+.ctas{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.buy{min-height:48px;margin-top:12px;border:1px solid var(--link);color:var(--link);font-weight:500;transition:background .2s}
+.buy:hover{background:var(--rani);border-color:var(--rani);color:#fff}
+#last{background:var(--blush);display:flex;flex-wrap:wrap;gap:26px 60px;justify-content:space-between;align-items:center;padding-block:clamp(48px,6vw,90px)}
+#last h2{max-width:15em;font-size:clamp(34px,4.4vw,60px)}
+#hero div{position:relative;z-index:1;width:min(900px,66vw);margin:auto;padding-top:clamp(30px,6.5vh,72px);display:grid;gap:18px;justify-items:center}
+#hero h1{font-size:clamp(48px,min(7.4vw,13vh),108px);line-height:.98}
+#hero p{max-width:50ch;font-size:18px;line-height:1.45}
+@media(max-width:600px){#hero div{width:76vw;padding-top:30px}#hero h1{font-size:12vw}#hero p{font-size:16px;max-width:27ch}}
+
+#cats ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+#cats{padding-bottom:0}
+#cats button{width:100%;font-size:18px;display:grid;gap:14px;justify-items:center}
+#cats img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0}
+#cats button:hover{color:var(--link);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+@media(max-width:700px){#cats ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 12px}#cats button{font-size:16px;gap:10px}}
+
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.tools{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 20px;align-items:center}
+.tools input,.tools select,.f input,.f textarea{min-height:50px;border:0;border-bottom:1px solid var(--soft);background:var(--bg);border-radius:0;padding:8px 4px;font-size:16px}
+.tools input{flex:1 1 240px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 18px;border:1px solid var(--line)}
+.chips button:hover{border-color:var(--link)}
+.chips button[aria-pressed=true]{background:var(--rani);border-color:var(--rani);color:#fff}
+#count{margin:20px 0 16px}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:52px clamp(14px,2vw,30px)}
+@media(max-width:960px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 14px}}
+#grid li{position:relative;display:flex;flex-direction:column}
+.pic{display:block;width:100%;overflow:hidden}
+.pic img{display:block;width:100%;height:auto;aspect-ratio:4/5;transition:transform .5s}
+.pic:hover img{transform:scale(1.04)}
+#grid h3{margin:10px 0 0}
+#grid h3 button{text-align:left;min-height:44px;line-height:1.25;font-size:19px}
+#grid .note{flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.price{font-size:20px;font-weight:500}
+.add{min-height:44px;font-weight:500;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.add:hover{text-decoration-thickness:2px}
+.heart{position:absolute;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center}
+.heart svg{width:24px;fill:#0003;stroke:#fff;stroke-width:1.5}
+.light .heart svg{stroke:var(--rani);fill:none}
+.heart[aria-pressed=true] svg{fill:var(--gold);stroke:var(--deep)}
+#none{padding:40px 0}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,7vw,120px);align-items:center}
+@media(max-width:780px){.two{grid-template-columns:minmax(0,1fr)}}
+#bride{margin-top:clamp(64px,9vw,136px);background:var(--wine);color:#fff;padding-block:0}
+#bride .add{color:#fff}
+@media(max-width:780px){#bride{padding-inline:0}#bride .two>div:last-child{padding:0 max(5vw,18px) 56px}}
+#bride .stage{aspect-ratio:1;width:100%}
+#bride .two>div:last-child{display:grid;gap:22px;justify-items:start}
+#bride p{max-width:42ch;font-size:19px}
+#bride .price{font-size:26px;color:var(--gold)}
+#tour{position:relative;background:#07382d;color:#fff;margin-top:clamp(64px,9vw,136px)}
+@media(max-width:640px){:root{--hh:99px}}@media(min-width:1800px){:root{--hh:88px}}@media(max-height:500px){:root{--hh:0px}}
+#tourview{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));height:calc(100svh - var(--hh))}
+#tourview::after{background:linear-gradient(90deg,rgba(2,22,17,.82),transparent 62%)}
+.step{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:0 max(5vw,18px,calc((100vw - var(--w))/2));pointer-events:none}
+#tourview+.step{margin-top:calc(var(--hh) - 100vh);margin-top:calc(var(--hh) - 100svh)}
+.step>div{max-width:min(440px,38vw);display:grid;gap:20px;justify-items:start;pointer-events:auto}
+.step p{font-size:19px}.step .price{font-size:26px;color:var(--gold)}.step .add{color:#fff}
+@media(max-width:780px){.step{align-items:end;padding-bottom:calc(6vh + var(--hh))}.step>div{max-width:none;gap:14px}#tourview::after{background:linear-gradient(transparent 42%,rgba(2,22,17,.9) 78%)}}
+.pic{position:relative}.pic canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pic.on::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 48% 44%,transparent 50%,rgba(12,0,6,.38))}
+#made{background:var(--green);color:#fff}
+#made p{margin-top:18px;max-width:54ch}
+.layers{margin-top:28px}
+.layers li{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid #ffffff38;align-items:center}
+.layers i{height:26px}
+#made img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+#size{background:var(--blush)}
+#szart{position:relative;aspect-ratio:1;width:min(100%,560px);margin:auto;display:grid;place-items:center}
+#szart img{position:absolute;width:calc(100%*var(--k,1));transition:width .15s;filter:drop-shadow(0 16px 14px rgba(60,10,30,.35))}
+#szart b{position:relative;font-size:26px;width:calc(66%*var(--k,1));text-align:center;border-bottom:2px solid;padding-bottom:6px}
+#size output{display:block;font-size:clamp(88px,12vw,168px);color:var(--link);margin:14px 0 4px;line-height:1}
+input[type=range]{width:100%;height:44px;accent-color:#8a1240}
+.steps{display:grid;gap:8px;margin:22px 0 26px;list-style:decimal;padding-left:22px}
+#care ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3.4vw,52px);margin-top:44px}
+@media(max-width:900px){#care ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){#care ul{grid-template-columns:minmax(0,1fr)}}
+#care .big{font-size:36px;color:var(--link);margin-bottom:12px}
+#faq{padding-top:0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font-size:20px;font-weight:500;display:flex;justify-content:space-between;gap:16px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;line-height:1;color:var(--link)}
+details[open] summary::after{content:"–"}
+details p{padding-bottom:18px;max-width:66ch}
+footer{background:var(--wine);color:#f6dfe5}
+footer .two{align-items:start}
+footer .logo{font-size:clamp(64px,11vw,152px);color:var(--gold);margin-bottom:14px}
+footer ul{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+footer li a,footer li button{display:inline-flex;align-items:center;min-height:46px;text-decoration:none}
+footer li :hover{text-decoration:underline;text-underline-offset:6px}
+footer .sample{margin-top:44px;font-size:15px;color:#d2a3b0}
+
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);max-width:none;max-height:none}
+dialog::backdrop{background:rgba(24,2,10,.72)}
+#item{width:min(1060px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;margin:auto}
+#itemin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#itemview{position:sticky;top:0;max-height:calc(100vh - 24px)}
+#info{padding:clamp(22px,4vw,48px);display:grid;gap:18px;align-content:start}
+@media(max-width:680px){#itemin{grid-template-columns:minmax(0,1fr)}#itemview{position:sticky;top:0;z-index:2;height:min(340px,40vh)}#info .ctas{position:sticky;bottom:0;background:var(--bg);padding:10px 0}#info .ctas .btn{flex:1 1 100%}#info .ctas .add{margin:auto}}
+#itemin h2{font-size:42px;padding-right:40px}
+#itemin .price{font-size:24px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 22px;font-size:16px}
+dt{color:var(--soft)}
+legend{font-weight:500;margin-bottom:9px;padding:0}
+.x{display:block;position:sticky;top:10px;margin:0 10px -44px auto;width:44px;height:44px;background:var(--bg);font-size:28px;line-height:1;z-index:4}
+.sw{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:9px;vertical-align:-2px;border:1px solid rgba(255,255,255,.7)}
+#bag{margin:0 0 0 auto;width:min(520px,100%);height:100%;overflow:auto;padding:28px clamp(18px,4vw,36px) 36px}
+#bag h2{font-size:42px;margin-bottom:18px}
+.line{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.line>img{width:92px;height:115px;object-fit:cover}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);margin-top:6px}
+.qty button{width:44px;height:44px;font-size:21px}
+.sum{display:grid;gap:6px;margin:20px 0}
+.sum .row:last-child{font-size:23px;font-weight:500}
+.f{display:grid;gap:18px;margin-top:28px}
+.f label{display:grid;gap:2px}
+.f input,.f textarea{width:100%}
+#msg{font-size:15px;background:var(--blush)}
+#done{display:grid;gap:14px;margin-top:22px}
+#toast{display:flex;gap:20px;align-items:center;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep);color:#fff;border:1px solid var(--gold);padding:6px 22px;z-index:9;width:max-content;max-width:calc(100vw - 32px)}
+#toast button{min-height:44px;color:var(--gold);text-decoration:underline;text-underline-offset:6px;white-space:nowrap}
+a.add{display:inline-flex;align-items:center}
+[hidden]{display:none!important}
+/* tablets held upright */
+@media(min-width:601px) and (max-width:1000px) and (min-height:700px){#hero{height:700px}#hero h1{font-size:68px}}
+/* phones held sideways */
+@media(max-height:500px){header{position:static}html{scroll-padding-top:12px}#hero{height:440px}#hero div{padding-top:10px;gap:16px}#hero h1{font-size:48px}#hero p{display:none}}
+/* large desktop monitors */
+@media(min-width:1800px){:root{--w:1680px}body{font-size:19px}h2{font-size:92px}h3,#grid h3 button{font-size:22px}.note{font-size:17px}header{min-height:88px}header nav a,header button{font-size:18px}.logo{font-size:40px}#hero{height:clamp(760px,86vh,1140px)}#hero div{width:1000px}#hero h1{font-size:132px}#hero p{font-size:22px}.btn{min-height:62px;padding:8px 42px}#cats button{font-size:21px}#bride p{font-size:22px}#item{width:1280px}#bag{width:580px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#hero">Jhilmil</a>
+  <nav aria-label="Main"><a href="#shop">Shop</a><a href="#made">Materials</a><a href="#size">Bangle size</a><a href="#care">Care</a></nav>
+  <button id="wishbtn" type="button">Saved <span id="wn">0</span></button>
+  <button id="bagbtn" type="button">Bag <span id="bn">0</span></button>
+</header>
+
+<main>
+<section id="hero">
+  <picture><source media="(max-aspect-ratio:4/5)" srcset="img/hero-tall.webp"><source media="(max-aspect-ratio:4/3)" srcset="img/hero-square.webp"><img src="img/hero-wide.webp" alt="A kundan bridal necklace with emerald drops and pearls lying on wine satin" fetchpriority="high"></picture>
+  <canvas id="neck" aria-hidden="true"></canvas>
+  <div>
+    <h1>Jewellery for every shaadi</h1>
+    <p>Imitation kundan, temple and oxidised pieces from ₹249, with stones to match your outfit. Turn any piece in 3D before you buy.</p>
+    <a class="btn" href="#shop">Shop all pieces</a>
+  </div>
+</section>
+
+<section id="cats" class="band" aria-label="Shop by type"><ul id="catlist"></ul></section>
+
+<section id="tour" aria-label="A close look at the Jhoomar jhumka">
+  <div class="stage" id="tourview"><img src="img/tour.webp" alt="A pair of gold-tone dome jhumkas with ruby red stones and a pearl fringe" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+  <div class="step"><div><h2>Come closer</h2><p>Scroll to move around the Jhoomar jhumka. It hangs 7 cm and weighs 24 g a pair.</p></div></div>
+  <div class="step"><div><h2>Eight glass petals</h2><p>Each ruby red stone sits in its own raised setting, around a kundan-style centre.</p></div></div>
+  <div class="step"><div><h2>A dome that swings</h2><p>Beaded ribs, a stone-set band and a full skirt of faux pearls.</p><p class="price">₹449</p><div class="ctas"><button class="btn" type="button" data-add="jhumri">Add to bag</button><button class="add" type="button" data-open="jhumri">Change stone colour</button></div></div></div>
+</section>
+
+<section id="shop" class="band">
+  <h2>The collection</h2>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search jhumka, pearl, haldi…" aria-label="Search the collection">
+    <select id="occ" aria-label="Occasion"><option value="">Any occasion</option><option>Wedding</option><option>Haldi & mehendi</option><option>Festive</option><option>Everyday</option></select>
+    <select id="sort" aria-label="Sort by"><option value="">Our order</option><option value="up">Price, low to high</option><option value="down">Price, high to low</option></select>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Type"></div>
+  <p id="count" class="note" aria-live="polite"></p>
+  <ul id="grid"></ul>
+  <div id="none" hidden><h3>Nothing matches those filters</h3><p>Try another word, or start again.</p><br><button class="btn" id="clear" type="button">Clear filters</button></div>
+</section>
+
+<section id="bride" class="band">
+  <div class="two" style="justify-items:stretch">
+    <div class="stage" id="brideview"><img src="img/bridal.webp" alt="Shagun bridal set: a kundan choker with matching jhumkas in ruby red" loading="lazy"><canvas tabindex="0" role="img" aria-label="Shagun bridal set in 3D. Drag, or use the arrow keys, to turn it."></canvas><span class="hint">Drag to turn</span></div>
+    <div>
+      <h2>The Shagun bridal set</h2>
+      <p>A kundan choker and matching jhumkas in one box, so nothing on the day is almost the same gold.</p>
+      <p class="price">₹2,499</p>
+      <div class="ctas"><button class="btn" type="button" data-add="set">Add to bag</button><button class="add" type="button" data-open="set">Change stone colour</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="made" class="band">
+  <div class="two">
+    <div>
+      <h2>No real gold, and we say so</h2>
+      <p>Every piece is fashion jewellery: a brass or alloy body, plated for colour, set with glass stones and faux pearls. That is why a bridal set costs less than the blouse it goes with.</p>
+      <p>Plating wears with sweat, perfume and friction, so rings and bangles fade before necklaces do. Kept dry, a set worn for occasions holds its colour far longer than one worn daily.</p>
+      <p>If your skin reacts to metal, test a piece on your inner wrist for an hour before the function.</p>
+      <ol class="layers" aria-label="What a plated piece is made of, from the outside in">
+        <li><i style="background:#fff"></i><b>Clear lacquer</b><span>Slows tarnish</span></li>
+        <li><i style="background:#e9c469"></i><b>Gold-tone plating</b><span>A very thin layer, for colour</span></li>
+        <li><i style="background:#c9754a"></i><b>Copper flash</b><span>Helps the plating grip</span></li>
+        <li><i style="background:#9c7a2c"></i><b>Brass or alloy body</b><span>The shape and the weight</span></li>
+      </ol>
+    </div>
+    <img src="img/detail.webp" alt="Close view of a chandbali earring: glass stones in gold-tone settings, edged with faux pearls" loading="lazy">
+  </div>
+</section>
+
+<section id="size" class="band">
+  <div class="two">
+    <div>
+      <h2>Find your bangle size</h2>
+      <ol class="steps"><li>Take a bangle that already fits you.</li><li>Measure straight across the inside, edge to edge.</li><li>Move the slider to that width.</li></ol>
+      <label for="mm">Inside width: <b id="mmv"></b></label>
+      <input id="mm" type="range" min="52" max="69" step="0.5" value="60">
+      <output class="big" id="sz" for="mm"></output>
+      <p id="sznote"></p>
+      <button class="btn" type="button" id="szshop" style="margin-top:24px"></button>
+    </div>
+    <div id="szart" role="img" aria-label="Bangle with its inside width marked"><img src="img/kada.webp" alt="" loading="lazy"><b id="szw"></b></div>
+  </div>
+</section>
+
+<section id="care" class="band">
+  <h2>Make the shine last</h2>
+  <ul>
+    <li><p class="big">Last on</p><p>Finish make-up, perfume and hairspray first. Let them dry, then put your jewellery on.</p></li>
+    <li><p class="big">Keep dry</p><p>Take it off before washing hands, bathing or swimming. Water gets behind glued stones.</p></li>
+    <li><p class="big">Wipe down</p><p>Use a soft dry cotton cloth after each wear. Skip silver polish, which strips plating.</p></li>
+    <li><p class="big">Zip away</p><p>Store each piece alone in a zip pouch with the air pressed out, away from the bathroom.</p></li>
+  </ul>
+</section>
+
+<section id="faq" class="band">
+  <h2 style="margin-bottom:22px">Before you order</h2>
+  <details open><summary>What does delivery cost?</summary><p>₹79 anywhere in India, and free once your bag reaches ₹999. Orders are packed in two working days.</p></details>
+  <details><summary>Can I return a piece?</summary><p>Yes, within 7 days if it is unworn and in its pouch. Earrings and nose rings can't come back once the seal is open, for hygiene.</p></details>
+  <details><summary>How do I pay?</summary><p>Your order goes to us on WhatsApp. We confirm stock and delivery there, then share payment details. This site never asks for card numbers.</p></details>
+  <details><summary>Are the earrings heavy?</summary><p>Each product lists its weight. Above about 20 g a pair, wear a support chain or an ear-lobe patch for long functions.</p></details>
+</section>
+</main>
+
+<section id="last" class="band">
+  <h2>Find the piece for your next function</h2>
+  <a class="btn" href="#shop">Shop all pieces</a>
+</section>
+
+<footer class="band">
+  <div class="two">
+    <div><p class="logo">Jhilmil</p><p>Jhilmil means shimmer. Imitation jewellery, plainly described.</p></div>
+    <ul><li><a href="#shop">Shop all</a></li><li><a href="#made">Materials</a></li><li><a href="#size">Bangle size</a></li><li><a href="#care">Care</a></li><li><a href="#faq">Delivery and returns</a></li><li><button type="button" id="footbag">Your bag</button></li></ul>
+  </div>
+  <p class="sample">Sample shop: the brand, products, prices and policies are examples to replace with your own.</p>
+</footer>
+
+<dialog id="item" aria-label="Product details"><button class="x" type="button" data-close aria-label="Close">×</button><div id="itemin"><div class="stage" id="itemview"><img alt=""><canvas tabindex="0" role="img"></canvas><span class="hint">Drag to turn</span><button type="button" id="closer" hidden>Look closer</button></div><div id="info"></div></div></dialog>
+
+<dialog id="bag" aria-label="Your bag">
+  <button class="x" type="button" data-close aria-label="Close">×</button>
+  <h2>Your bag</h2>
+  <div id="lines"></div>
+  <form id="order" class="f">
+    <h3>Where should it go?</h3>
+    <label>Name<input id="o-name" autocomplete="name" required></label>
+    <label>Mobile number<input id="o-phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[+0-9 \-]{10,16}" title="A 10 digit mobile number"></label>
+    <label>Address<textarea id="o-addr" rows="2" autocomplete="street-address" required></textarea></label>
+    <label>PIN code<input id="o-zip" inputmode="numeric" autocomplete="postal-code" required pattern="[1-9][0-9]{5}" title="A 6 digit PIN code"></label>
+    <button class="btn wide">Continue to WhatsApp</button>
+    <p class="note">You will see the message first. Payment is arranged in the chat.</p>
+  </form>
+  <div id="done" hidden>
+    <h3>Your order is ready to send</h3>
+    <p class="note">Nothing has been sent yet. Open WhatsApp with this message filled in, or copy it.</p>
+    <textarea id="msg" class="f" rows="10" readonly aria-label="Order message" style="width:100%;border:0;border-radius:12px;padding:14px;margin:0"></textarea>
+    <a class="btn" id="wa" target="_blank" rel="noopener">Open in WhatsApp</a>
+    <button class="add" id="copy" type="button">Copy message</button>
+    <button class="add" id="edit" type="button">Change details</button>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden><span id="tmsg"></span><button type="button" id="tbag">View bag</button></div>
+
+<script>
+{
+/* ---------- Shop settings: change these for your own business ---------- */
+const SHOP={
+  whatsapp:'',        // your number with country code, digits only, e.g. 91XXXXXXXXXX. Empty lets the sender pick a chat.
+  freeFrom:999, delivery:79
+};
+const CATS=['Necklaces','Earrings','Bangles','Rings','Tikka & nath','Anklets'];
+const R='#5e0b2b',G='#07382d',P='#2f0c26',B='#dcbcc3',N='#0f2448';
+// art: which 3D model in jewel.js to use. Pictures are img/<id>-<stone>.webp, made by render/run.js. c: stone colours offered, first is the default. bg: tile colour.
+const ITEMS=[
+ {id:'rani',name:'Rani kundan choker',cat:0,price:1499,art:'choker',m:'gold',c:['emerald','ruby','sapphire'],bg:R,occ:['Wedding'],mat:'Brass, glass kundan, faux pearls',wt:'92 g',fit:'Dori tie, fits any neck',d:'Two rows of kundan with a pearl fringe. Sits high, so it suits deep and sweetheart necklines.'},
+ {id:'jhumri',name:'Jhoomar dome jhumka',cat:1,price:449,art:'jhumka',m:'gold',c:['ruby','emerald','sapphire'],bg:G,occ:['Wedding','Festive'],mat:'Brass, glass stones, faux pearls',wt:'24 g a pair',fit:'7 cm drop, push back',d:'The classic domed jhumka with a pearl skirt that swings when you do.'},
+ {id:'chuda',name:'Meena bangle stack',cat:2,price:699,art:'stack',m:'gold',c:['ruby','emerald','sapphire'],bg:B,occ:['Wedding','Festive'],mat:'Brass, glass stones',wt:'118 g for six',fit:'Set of six',sizes:1,d:'Six bangles for one wrist: four set with stones, two plain to space them.'},
+ {id:'mala',name:'Pearl rani haar',cat:0,price:1199,art:'haar',m:'gold',c:['emerald','ruby','polki'],bg:P,occ:['Wedding'],mat:'Faux pearls, alloy, glass stones',wt:'84 g',fit:'55 cm long, adjustable',d:'Three long pearl strands meeting at a flower pendant. Layer it under a choker.'},
+ {id:'chand',name:'Chandbali crescents',cat:1,price:549,art:'chandbali',m:'gold',c:['emerald','polki','ruby'],bg:R,occ:['Wedding','Festive'],mat:'Brass, glass kundan, faux pearls',wt:'26 g a pair',fit:'7.5 cm drop, push back',d:'Moon-shaped earrings, big enough to skip the necklace.'},
+ {id:'tikka',name:'Phool maang tikka',cat:4,price:349,art:'tikka',m:'gold',c:['ruby','emerald','polki'],bg:G,occ:['Wedding','Haldi & mehendi'],mat:'Brass, glass stones, faux pearls',wt:'14 g',fit:'13 cm with hook',d:'A flower for the forehead on a beaded chain, with a hook that hides in the parting.'},
+ {id:'kasu',name:'Kasu coin necklace',cat:0,price:1299,art:'kasu',m:'gold',c:['ruby','emerald'],bg:G,occ:['Wedding','Festive'],mat:'Brass, glass stones',wt:'88 g',fit:'42 cm, S-hook',d:'South Indian temple style: a run of overlapping coins, each with its own drop.'},
+ {id:'ring',name:'Gulnaar cocktail ring',cat:3,price:249,art:'ring',m:'gold',c:['ruby','emerald','sapphire'],bg:P,occ:['Festive','Wedding'],mat:'Brass, glass stones',wt:'11 g',fit:'Adjustable band',d:'An eight-petal flower that covers two fingers. One is plenty.'},
+ {id:'oxi',name:'Oxidised jhumka',cat:1,price:299,art:'jhumka',m:'silver',c:['turquoise','ruby','polki'],bg:B,occ:['Everyday','Haldi & mehendi'],mat:'Oxidised alloy, glass stones',wt:'19 g a pair',fit:'6.5 cm drop, push back',d:'The dark silver finish that goes with kurtas, denim and Navratri.'},
+ {id:'kada',name:'Kundan kada pair',cat:2,price:799,art:'kada',m:'gold',c:['polki','emerald','ruby'],bg:N,occ:['Wedding'],mat:'Brass, glass kundan',wt:'76 g a pair',fit:'Set of two',sizes:1,d:'Broad kadas with stones all the way round, to bookend a glass bangle stack.'},
+ {id:'nath',name:'Bridal nath with chain',cat:4,price:399,art:'nath',m:'gold',c:['ruby','emerald'],bg:R,occ:['Wedding'],mat:'Brass, glass stones, faux pearls',wt:'9 g',fit:'Clip-on, no piercing',d:'A clip-on nose ring. The pearl chain hooks into the hair and takes the weight.'},
+ {id:'payal',name:'Ghungroo payal',cat:5,price:379,art:'anklet',m:'silver',c:['ruby','turquoise'],bg:G,occ:['Haldi & mehendi','Everyday'],mat:'Silver-tone alloy, glass stones',wt:'42 g a pair',fit:'26 cm with extender',d:'A pair of anklets with small bells. You will be heard before you are seen.'},
+ {id:'stud',name:'Phool studs',cat:1,price:249,art:'studs',m:'rose',c:['polki','ruby','emerald'],bg:P,occ:['Everyday'],mat:'Rose-tone brass, glass stones',wt:'8 g a pair',fit:'1.8 cm wide, push back',d:'Small flowers in rose gold tone, light enough for a workday.'},
+ {id:'mela',name:'Mela oxidised necklace',cat:0,price:649,art:'boho',m:'silver',c:['ruby','turquoise','sapphire'],bg:R,occ:['Haldi & mehendi','Festive','Everyday'],mat:'Oxidised alloy, glass stones',wt:'70 g',fit:'48 cm, hook clasp',d:'A dark silver statement piece with a crescent pendant and bells.'},
+ {id:'set',name:'Shagun bridal set',cat:0,price:2499,art:'set',m:'gold',c:['ruby','emerald','polki'],bg:N,occ:['Wedding'],mat:'Brass, glass kundan, faux pearls',wt:'138 g together',fit:'Dori tie, push backs',d:'Choker and matching jhumkas in one box, so nothing on the day is almost the same gold.'},
+ {id:'goldpayal',name:'Kundan payal',cat:5,price:499,art:'anklet',m:'gold',c:['emerald','ruby','polki'],bg:B,occ:['Wedding','Festive'],mat:'Brass, glass kundan',wt:'48 g a pair',fit:'26 cm with extender',d:'Gold-tone anklets for the bride, or for anyone whose lehenga is ankle length.'}
+];
+const SW={ruby:'#b80a34',emerald:'#0a8a55',sapphire:'#1f4fc4',turquoise:'#22b8ae',polki:'#f0e6d6'};
+const LABEL={ruby:'Ruby red',emerald:'Emerald',sapphire:'Sapphire',turquoise:'Turquoise',polki:'Polki white'};
+const $=i=>document.getElementById(i);
+
+const pic=(p,c=p.c[0])=>`<img src="img/${p.id}-${c}.webp" width="800" height="1000" alt="${p.name}, ${LABEL[c].toLowerCase()}" loading="lazy">`;
+
+/* ---------- State ---------- */
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const byId=i=>ITEMS.find(p=>p.id===i);
+let bag=load('jhilmil-bag',[]).filter(l=>byId(l.id)),wish=load('jhilmil-wish',[]).filter(byId);
+let mySize='2.6',cat=-1,onlyWish=false,cur=null;
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+let tt;const toast=t=>{$('tmsg').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4500)};
+
+/* ---------- Catalogue ---------- */
+const face=['rani-emerald','jhumri-ruby','chuda-ruby','ring-ruby','tikka-emerald','goldpayal-emerald'];
+$('catlist').innerHTML=CATS.map((c,i)=>`<li><button type="button" data-cat="${i}"><img src="img/${face[i]}.webp" alt="" width="800" height="1000">${c}</button></li>`).join('');
+function shop(){
+ const q=$('q').value.trim().toLowerCase(),o=$('occ').value,s=$('sort').value;
+ let l=ITEMS.filter(p=>(cat<0||p.cat===cat)&&(!onlyWish||wish.includes(p.id))&&(!o||p.occ.includes(o))&&q.split(/\s+/).every(w=>[p.name,CATS[p.cat],p.mat,p.d,p.occ,p.m==='silver'?'oxidised silver':p.m,p.c.map(c=>LABEL[c])].join(' ').toLowerCase().includes(w)));
+ if(s)l=[...l].sort((a,b)=>s==='up'?a.price-b.price:b.price-a.price);
+ $('chips').innerHTML=['All',...CATS].map((c,i)=>`<button type="button" data-cat="${i-1}" aria-pressed="${cat===i-1&&!onlyWish}">${c}</button>`).join('')+`<button type="button" data-wish aria-pressed="${onlyWish}">Saved</button>`;
+ $('count').textContent=l.length+(l.length===1?' piece':' pieces');
+ $('none').hidden=l.length>0;
+ $('grid').innerHTML=l.map(p=>`<li${p.bg===B?' class="light"':''}><button class="pic" type="button" data-open="${p.id}" tabindex="-1" aria-hidden="true">${pic(p)}</button><button class="heart" type="button" data-heart="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}"><svg viewBox="0 0 24 24"><path d="M12 20.5C4 14.5 2.5 11 2.5 8.3A5 5 0 0 1 12 6.2a5 5 0 0 1 9.5 2.1C21.5 11 20 14.5 12 20.5Z"/></svg></button><h3><button type="button" data-open="${p.id}">${p.name}</button></h3><p class="note">${p.fit}</p><p class="price">${rs(p.price)}</p><button class="buy" type="button" ${p.sizes?`data-open="${p.id}">Choose size`:`data-add="${p.id}" aria-label="Add ${p.name} to bag">Add to bag`}</button></li>`).join('');
+ counts()}
+function counts(){$('wn').textContent=wish.length;$('bn').textContent=bag.reduce((a,l)=>a+l.n,0)}
+function add(id,c,size){const l=bag.find(l=>l.id===id&&l.c===c&&l.size===size);l?l.n++:bag.push({id,c,size,n:1});save('jhilmil-bag',bag);counts();reset();toast(byId(id).name+' is in your bag')}
+
+/* ---------- Product ---------- */
+function item(){const p=byId(cur.id);
+ $('itemview').querySelector('img').src=`img/${p.id}-${cur.c}.webp`;$('itemview').querySelector('img').alt=`${p.name}, ${LABEL[cur.c].toLowerCase()}`;$('itemview').querySelector('canvas').ariaLabel=p.name+' in 3D. Drag, or use the arrow keys, to turn it.';
+ $('info').innerHTML=`<h2>${p.name}</h2><p class="price">${rs(p.price)}</p><p>${p.d}</p>
+ <fieldset><legend>Stone colour</legend><div class="chips">${p.c.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cur.c}"><span class="sw" style="background:${SW[c]}"></span>${LABEL[c]}</button>`).join('')}</div></fieldset>
+ ${p.sizes?`<fieldset><legend>Bangle size</legend><div class="chips">${['2.4','2.6','2.8','2.10'].map(z=>`<button type="button" data-z="${z}" aria-pressed="${z===cur.size}">${z}</button>`).join('')}</div></fieldset><p class="note">Not sure? <a href="#size" data-close>Measure a bangle that fits</a></p>`:''}
+ <div class="ctas"><button class="btn" type="button" id="addcur">Add to bag, ${rs(p.price)}</button><a class="add" target="_blank" rel="noopener" href="https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(`Hello Jhilmil, I would like the ${p.name} (${spec(cur)}), ${rs(p.price)}. Is it in stock?`)}">Order on WhatsApp</a></div><p class="note">Free delivery from ${rs(SHOP.freeFrom)}. Return within 7 days if unworn${p.cat===1||p.id==='nath'?' and still sealed':''}.</p>
+ <dl><dt>Made of</dt><dd>${p.mat}</dd><dt>Weight</dt><dd>${p.wt}</dd><dt>Fit</dt><dd>${p.fit}</dd><dt>Good for</dt><dd>${p.occ.join(', ')}</dd></dl>`}
+function open(id,o){const p=byId(id);cur=o||{id,c:p.c[0],size:p.sizes?mySize:''};item();if(!$('item').open)$('item').showModal();$('item').scrollTop=0;stage3d()}
+
+/* ---------- Bag ---------- */
+const totals=()=>{const s=bag.reduce((a,l)=>a+l.n*byId(l.id).price,0),d=s>=SHOP.freeFrom?0:SHOP.delivery;return{s,d,t:s+d}};
+const spec=l=>LABEL[l.c]+(l.size?', size '+l.size:'');
+function drawBag(){const {s,d,t}=totals();
+ $('lines').innerHTML=bag.length?bag.map((l,i)=>{const p=byId(l.id);return `<div class="line">${pic(p,l.c)}<div><div class="row"><h3>${p.name}</h3><b>${rs(p.price*l.n)}</b></div><p class="note">${spec(l)}</p><div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="One fewer ${p.name}">−</button><span>${l.n}</span><button type="button" data-q="${i}" data-d="1" aria-label="One more ${p.name}">+</button></div></div></div>`}).join('')+`<div class="sum"><div class="row"><span>Items</span><span>${rs(s)}</span></div><div class="row"><span>Delivery</span><span>${d?rs(d):'Free'}</span></div>${d?`<p class="note">Add ${rs(SHOP.freeFrom-s)} more for free delivery.</p>`:''}<div class="row"><span>Total</span><span>${rs(t)}</span></div></div>`:`<p>Nothing here yet.</p><br><a class="btn" href="#shop" data-close>Find something shiny</a>`;
+ $('order').hidden=!bag.length||!$('done').hidden;if(!bag.length)$('done').hidden=true}
+function reset(){$('done').hidden=true;$('order').hidden=!bag.length}
+function openBag(){drawBag();if(!$('bag').open)$('bag').showModal()}
+
+/* ---------- Events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(e.target.nodeName==='DIALOG'){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();return}if(!b)return;const D=b.dataset;
+ if('close'in D)b.closest('dialog').close();
+ if(D.cat!==undefined){cat=+D.cat;onlyWish=false;shop();if(b.closest('#cats'))$('shop').scrollIntoView();else $('chips').querySelector('[aria-pressed=true]')?.focus()}
+ if('wish'in D){onlyWish=!onlyWish;cat=-1;shop()}
+ if(D.open)open(D.open);
+ if(D.add)add(D.add,byId(D.add).c[0],'');
+ if(D.heart){wish=wish.includes(D.heart)?wish.filter(i=>i!==D.heart):[...wish,D.heart];save('jhilmil-wish',wish);if(onlyWish)shop();else{b.setAttribute('aria-pressed',wish.includes(D.heart));counts()}}
+ if(D.c||D.z){if(D.c)cur.c=D.c;else cur.size=D.z;item();if(D.c)view3d?.recolour(D.c);$('info').querySelector(D.c?`[data-c="${D.c}"]`:`[data-z="${D.z}"]`).focus()}
+ if(b.id==='addcur'){add(cur.id,cur.c,cur.size);$('item').close()}
+ if(D.q){const l=bag[+D.q];l.n+=+D.d;if(l.n<1)bag.splice(+D.q,1);save('jhilmil-bag',bag);reset();counts();drawBag()}
+});
+$('tbag').onclick=$('bagbtn').onclick=$('footbag').onclick=openBag;
+$('wishbtn').onclick=()=>{onlyWish=true;cat=-1;$('q').value=$('occ').value='';shop();$('shop').scrollIntoView()};
+for(const i of['q','occ','sort'])$(i).addEventListener('input',shop);
+$('clear').onclick=()=>{cat=-1;onlyWish=false;$('q').value=$('occ').value='';shop()};
+$('order').onsubmit=e=>{e.preventDefault();const {d,t}=totals(),v=i=>$(i).value.trim();
+ const m=['Hello Jhilmil, I would like to order:','',...bag.map(l=>`${l.n} x ${byId(l.id).name} (${spec(l)}) ${rs(l.n*byId(l.id).price)}`),`Delivery: ${d?rs(d):'free'}`,`Total: ${rs(t)}`,'',v('o-name'),v('o-phone'),v('o-addr'),'PIN '+v('o-zip')].join('\n');
+ $('msg').value=m;$('wa').href=`https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(m)}`;$('order').hidden=true;$('done').hidden=false;$('done').scrollIntoView()};
+$('edit').onclick=reset;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('copy').textContent='Copied'}catch{$('msg').select();$('copy').textContent='Select the text and copy it'}setTimeout(()=>$('copy').textContent='Copy message',2400)};
+
+/* ---------- Bangle size: size 2.x means 2 and x/16 inches across the inside ---------- */
+function size(){const mm=+$('mm').value,S=[2,4,6,8,10].map(x=>[x,(2+x/16)*25.4]),f=S.find(s=>s[1]>=mm-.6)||S[4];
+ $('mmv').textContent=mm+' mm';$('sz').textContent='2.'+f[0];
+ $('sznote').textContent=`Size 2.${f[0]} is ${f[1].toFixed(1)} mm across. `+(mm>67.3?'Yours is wider than our largest size, so ask us before ordering.':f[0]===2?'We stock from 2.4 up, which will sit a little loose.':'Between two sizes, take the larger for stiff kadas.');
+ const z=S.map(s=>'2.'+s[0]).find(v=>v==='2.'+f[0]&&v!=='2.2')||'2.4';$('szshop').textContent='Shop bangles in '+z;$('szshop').dataset.size=z;
+ $('szw').textContent=mm+' mm';$('szart').style.setProperty('--k',mm/69)}
+$('szshop').onclick=e=>{mySize=e.currentTarget.dataset.size;cat=2;onlyWish=false;$('q').value=$('occ').value='';shop();$('shop').scrollIntoView()};
+$('mm').oninput=size;
+
+/* ---------- Live 3D. Pictures stay in place until a model is ready, and for good if the device can't run it ---------- */
+let view3d=null,J=null;
+const engine=()=>J||=new Promise(ok=>{const s=document.createElement('script');s.src='jewel.bundle.js';s.onload=()=>ok(window.Jewel||null);s.onerror=()=>ok(null);document.head.append(s)});
+const ready=c=>()=>c.parentElement.classList.add('on');
+async function stage3d(){const box=$('itemview'),c=box.querySelector('canvas'),p=byId(cur.id),job=()=>({art:p.art,m:p.m,c:cur.c,bg:p.bg});box.classList.remove('on');$('closer').textContent='Look closer';
+ const m=await engine();if(!m||!$('item').open||cur.id!==p.id)return;
+ try{if(view3d)view3d.show(job(),ready(c));else view3d=m.live(c,job(),{sway:.3,ready:ready(c)});$('closer').hidden=false}catch{view3d=null}}
+$('closer').onclick=()=>{const z=!view3d.zoomed;view3d.zoom(z?2.1:1);$('closer').textContent=z?'See all of it':'Look closer'};
+const near=(el,f)=>{const io=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;io.disconnect();try{f(el,el.querySelector('canvas'))}catch{}},{rootMargin:'400px'});io.observe(el)};
+const mix=(a,b,t)=>a+(b-a)*t,smooth=t=>t*t*(3-2*t);
+async function live3d(){const m=await engine();if(!m)return;const c=$('neck');let top;
+ try{top=m.live(c,(w,h)=>({art:'hero',c:'emerald',bg:R,view:[w/2,h/2,w],o:{w,h,k:Math.max(.62,Math.min(1.7,w/1000,h/640)),fold:.6}}),{sway:.14,max:[.24,.14],follow:true,ready:ready(c)})}catch{return}
+ near($('brideview'),(b,k)=>m.live(k,{art:'set',c:'ruby',bg:'#4a0a22'},{sway:.35,ready:ready(k)}));
+ // Scroll tour: the camera moves between these views as the captions pass
+ let tour;const place=()=>{const s=scrollY/innerHeight;if(s<1.1)top.pose({pitch:-s*.5,zoom:1+s*.35});
+  if(!tour)return;const r=$('tour').getBoundingClientRect(),t=Math.max(0,Math.min(2,(parseFloat(getComputedStyle($('tourview')).top)-r.top)/innerHeight)),i=Math.min(1,t|0),q=smooth(t-i),wide=innerWidth>780,o=wide?{sx:.22,sy:0}:{sx:0,sy:-.15};
+  const V=[{yaw:-.3,pitch:.06,zoom:wide?.8:.86,x:200,y:186},{yaw:.55,pitch:.2,zoom:wide?2.1:1.9,x:112,y:114},{yaw:-.62,pitch:-.3,zoom:wide?1.5:1.6,x:112,y:236}],a=V[i],b=V[i+1],p={...o,still:true};for(const k in a)p[k]=mix(a[k],b[k],q);tour.pose(p)};
+ near($('tourview'),(b,k)=>{tour=m.live(k,{art:'jhumka',c:'ruby',bg:G},{ready:()=>{ready(k)();place()}});place()});
+ addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
+ // One live model roams the product cards: under the mouse, or on touch screens in the middle of the screen
+ const k=document.createElement('canvas');let v,at=null,wait;
+ const leave=()=>{clearTimeout(wait);if(at){at.classList.remove('on');at=null}};
+ const enter=el=>{if(el===at&&el.contains(k))return;leave();wait=setTimeout(()=>{if(!el.isConnected)return;at=el;el.append(k);const p=byId(el.dataset.open),j={art:p.art,m:p.m,c:p.c[0],bg:p.bg},on=()=>at===el&&el.classList.add('on');try{v?v.show(j,on):v=m.live(k,j,{sway:.4,ready:on})}catch{}},140)};
+ if(matchMedia('(hover:hover)').matches){$('grid').addEventListener('pointerover',e=>{const el=e.target.closest('.pic');if(el)enter(el)});$('grid').addEventListener('pointerout',e=>{const el=e.target.closest('.pic');if(el&&!el.contains(e.relatedTarget))leave()});
+  $('grid').addEventListener('pointermove',e=>{if(!at||!at.contains(e.target)||!v)return;const r=at.getBoundingClientRect();v.pose({yaw:((e.clientX-r.left)/r.width-.5)*-1.3,pitch:((e.clientY-r.top)/r.height-.5)*.8,still:true})})}
+ else{let s;addEventListener('scroll',()=>{clearTimeout(s);s=setTimeout(()=>{let best=null,d=innerHeight*.35;for(const el of document.querySelectorAll('#grid .pic')){const r=el.getBoundingClientRect(),q=Math.abs(r.top+r.height/2-innerHeight/2)+(r.left>innerWidth/2?1:0);if(q<d){d=q;best=el}}best?enter(best):leave()},220)},{passive:true})}
+ place()}
+if(!navigator.connection?.saveData)document.readyState==='complete'?live3d():addEventListener('load',live3d);
+
+/* ---------- Start, keeping what was typed if the page updates ---------- */
+const F=['q','occ','sort','mm','o-name','o-phone','o-addr','o-zip'],hot=window.claude?.hot;
+hot?.snapshot?.(()=>({f:F.map(i=>$(i).value),cat,onlyWish,cur:$('item').open?cur:null,bag:$('bag').open}));
+const start=d=>{d?.f?.forEach((v,i)=>$(F[i]).value=v);cat=d?.cat??-1;onlyWish=!!d?.onlyWish;shop();size();drawBag();if(d?.cur&&byId(d.cur.id))open(d.cur.id,d.cur);if(d?.bag)openBag()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
