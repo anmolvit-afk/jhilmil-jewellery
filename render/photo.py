@@ -7,7 +7,7 @@ out,spp,files=sys.argv[1],int(sys.argv[2]),sys.argv[3:]
 os.makedirs(out,exist_ok=True)
 F=lambda s,t=np.float32:np.frombuffer(base64.b64decode(s),t)
 lin=lambda h:tuple(((int(h[i:i+2],16)/255+.055)/1.055)**2.4 if int(h[i:i+2],16)>10 else int(h[i:i+2],16)/3294 for i in(1,3,5))+(1,)
-GEM=dict(ruby='#d8002a',emerald='#00b85c',sapphire='#1c55ff',turquoise='#19b8ae',polki='#fff6e6',blush='#ff9ac4',amethyst='#7a2bd0',onyx='#08070a')
+GEM=dict(ruby='#d8002a',emerald='#00b85c',sapphire='#1c55ff',turquoise='#19b8ae',polki='#fff6e6',blush='#ff9ac4',amethyst='#c052e0',onyx='#08070a')
 METAL=dict(gold=('#eda63a','#4a2205'),silver=('#b9bec4','#101216'),rose=('#eba088','#4a1a10'))
 def mat(name):
     m=bpy.data.materials.new(name);m.use_nodes=True;t=m.node_tree;t.nodes.clear();return m,t,t.nodes,t.links
