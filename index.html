@@ -223,13 +223,14 @@ header{border-bottom:1px solid #ecc97e59}
 #grid h3 button:hover{background-position:0 100%}
 #lines b,#lines h3{font-family:var(--show);font-weight:600;color:var(--gold)}
 #grid .duo{flex:1;margin:2px 0 0;font:500 19px/1.32 var(--say);color:#e7cdbd}
-#grid .price{font:500 19px/1.2 var(--show);margin:12px 0 0}
+#grid .price{font:600 21px/1.25 var(--show);letter-spacing:.02em;margin:12px 0 0}
+.price i,#cats b{font-style:normal;font-weight:600;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:var(--gold);-webkit-text-fill-color:transparent}.price{font-weight:600!important;letter-spacing:.02em}
 #grid .price::before{content:"";display:block;width:34px;height:1px;margin:0 auto 13px;background:var(--gold);opacity:.7}
 #grid .buy{font:600 19px/1 var(--say);margin-top:16px;border-color:#ecc97e73}
-#cats button{font:600 22px/1.2 var(--say)}
+#cats button{font:600 18px/1.3 var(--show)}#cats b{display:block;letter-spacing:.02em}#chips button{font:600 14.5px/1 var(--show);letter-spacing:.02em}
 #grid .pic::before{content:none}
-@media(max-width:640px){#grid h3 button{font-size:16px;letter-spacing:0}#grid .duo{font-size:15.5px;text-wrap:balance;margin-inline:-4px}#grid .duo br{display:none}#grid .price{font-size:17px}#cats button{font-size:18.5px}}
-@media(min-width:1800px){#grid h3 button{font-size:23px}#grid .duo{font-size:21px}#grid .price,#grid .buy{font-size:22px}}
+@media(max-width:640px){#grid h3 button{font-size:16px;letter-spacing:0}#grid .duo{font-size:15.5px;text-wrap:balance;margin-inline:-4px}#grid .duo br{display:none}#grid .price{font-size:18.5px}#cats button{font-size:13.5px}#cats b{letter-spacing:0}#chips button{font-size:13px}}
+@media(min-width:1800px){#grid h3 button{font-size:23px}#grid .duo{font-size:21px}#grid .price{font-size:25px}#grid .buy{font-size:22px}#cats button{font-size:22px}#chips button{font-size:17px}}
 @media(min-width:1800px){#hero p,.step p,#bride p,#made p{font-size:25px}}
 [hidden]{display:none!important}
 /* tablets held upright */
@@ -442,11 +443,11 @@ let ring3d=null,mySize='2.6',cat=-1,onlyWish=false,cur=null;
 const rs=n=>'₹'+n.toLocaleString('en-IN');
 let tt;const toast=t=>{$('tmsg').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4500)};
 
-for(const e of document.querySelectorAll('[data-price]'))e.textContent=rs(byId(e.dataset.price).price);
+for(const e of document.querySelectorAll('[data-price]'))e.innerHTML=`<i>${rs(byId(e.dataset.price).price)}</i>`;
 
 /* ---------- Catalogue ---------- */
 const face=['noor-emerald','teen-ruby','chooda-ruby','begum-emerald','matha-emerald','goldpayal-emerald'];
-$('catlist').innerHTML=CATS.map((c,i)=>`<li><button type="button" data-cat="${i}"><span><img src="img/${face[i]}.webp" alt="" width="800" height="1000"></span>${c}</button></li>`).join('');
+$('catlist').innerHTML=CATS.map((c,i)=>`<li><button type="button" data-cat="${i}"><span><img src="img/${face[i]}.webp" alt="" width="800" height="1000"></span><b>${c}</b></button></li>`).join('');
 function shop(){
  const q=$('q').value.trim().toLowerCase(),o=$('occ').value,s=$('sort').value;
  let l=ITEMS.filter(p=>(cat<0||p.cat===cat)&&(!onlyWish||wish.includes(p.id))&&(!o||p.occ.includes(o))&&q.split(/\s+/).every(w=>[p.name,CATS[p.cat],p.mat,p.d,...p.two,p.occ,p.isNew?'new':'',p.m==='silver'?'oxidised silver':p.m,p.c.map(c=>LABEL[c])].join(' ').toLowerCase().includes(w)));
@@ -454,7 +455,7 @@ function shop(){
  $('chips').innerHTML=['All',...CATS].map((c,i)=>`<button type="button" data-cat="${i-1}" aria-pressed="${cat===i-1&&!onlyWish}">${c}</button>`).join('')+`<button type="button" data-wish aria-pressed="${onlyWish}">Saved</button>`;
  $('count').textContent=l.length+(l.length===1?' piece':' pieces');
  $('none').hidden=l.length>0;
- $('grid').innerHTML=l.map(p=>`<li><button class="pic" type="button" data-open="${p.id}" tabindex="-1" aria-hidden="true">${pic(p)}</button>${p.isNew?'<span class="new">New</span>':''}<button class="heart" type="button" data-heart="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}"><svg viewBox="0 0 24 24"><path d="M12 20.5C4 14.5 2.5 11 2.5 8.3A5 5 0 0 1 12 6.2a5 5 0 0 1 9.5 2.1C21.5 11 20 14.5 12 20.5Z"/></svg></button><h3><button type="button" data-open="${p.id}">${p.name}</button></h3><p class="duo">${p.two.join('<br> ')}</p><p class="price">${rs(p.price)}</p><button class="buy" type="button" ${p.sizes?`data-open="${p.id}">Choose size`:`data-add="${p.id}" aria-label="Add ${p.name} to bag">Add to bag`}</button></li>`).join('');
+ $('grid').innerHTML=l.map(p=>`<li><button class="pic" type="button" data-open="${p.id}" tabindex="-1" aria-hidden="true">${pic(p)}</button>${p.isNew?'<span class="new">New</span>':''}<button class="heart" type="button" data-heart="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}"><svg viewBox="0 0 24 24"><path d="M12 20.5C4 14.5 2.5 11 2.5 8.3A5 5 0 0 1 12 6.2a5 5 0 0 1 9.5 2.1C21.5 11 20 14.5 12 20.5Z"/></svg></button><h3><button type="button" data-open="${p.id}">${p.name}</button></h3><p class="duo">${p.two.join('<br> ')}</p><p class="price"><i>${rs(p.price)}</i></p><button class="buy" type="button" ${p.sizes?`data-open="${p.id}">Choose size`:`data-add="${p.id}" aria-label="Add ${p.name} to bag">Add to bag`}</button></li>`).join('');
  counts()}
 function counts(){$('wn').textContent=wish.length;$('bn').textContent=bag.reduce((a,l)=>a+l.n,0)}
 function add(id,c,size){const l=bag.find(l=>l.id===id&&l.c===c&&l.size===size);l?l.n++:bag.push({id,c,size,n:1});save('jhilmil-bag',bag);counts();reset();toast(byId(id).name+' is in your bag')}
@@ -462,7 +463,7 @@ function add(id,c,size){const l=bag.find(l=>l.id===id&&l.c===c&&l.size===size);l
 /* ---------- Product ---------- */
 function item(){const p=byId(cur.id);
  $('itemview').querySelector('img').src=`img/${p.id}-${cur.c}.webp`;$('itemview').querySelector('img').alt=`${p.name}, ${LABEL[cur.c].toLowerCase()}`;$('itemview').querySelector('canvas').ariaLabel=p.name+' in 3D. Drag, or use the arrow keys, to turn it.';
- $('info').innerHTML=`<h2>${p.name}</h2><p class="price">${rs(p.price)}</p><p>${p.d}</p>
+ $('info').innerHTML=`<h2>${p.name}</h2><p class="price"><i>${rs(p.price)}</i></p><p>${p.d}</p>
  <fieldset><legend>Stone colour</legend><div class="chips">${p.c.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cur.c}"><span class="sw" style="background:${SW[c]}"></span>${LABEL[c]}</button>`).join('')}</div></fieldset>
  ${p.sizes?`<fieldset><legend>Bangle size</legend><div class="chips">${['2.4','2.6','2.8','2.10'].map(z=>`<button type="button" data-z="${z}" aria-pressed="${z===cur.size}">${z}</button>`).join('')}</div></fieldset><p class="note">Not sure? <a href="#size" data-close>Measure a bangle that fits</a></p>`:''}
  <div class="ctas"><button class="btn" type="button" id="addcur">Add to bag, ${rs(p.price)}</button><a class="add" target="_blank" rel="noopener" href="https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(`Hello Jhilmil, I would like the ${p.name} (${spec(cur)}), ${rs(p.price)}. Is it in stock?`)}">Order on WhatsApp</a></div><p class="note">Free delivery from ${rs(SHOP.freeFrom)}. Return within 7 days if unworn${p.cat===1||p.id==='nath'?' and still sealed':''}.</p>
