@@ -219,16 +219,17 @@ header{border-bottom:1px solid #ecc97e59}
 /* words under each picture */
 #grid li,#cats{font-variant-numeric:lining-nums}#grid .duo,#grid .price,#grid h3 button{font-variant-numeric:lining-nums!important}
 #grid li{text-align:center}
-#grid h3{margin:18px 0 0}#grid h3 button{width:100%;text-align:center;min-height:44px;font:600 25px/1.15 var(--say);color:var(--ink);transition:color .25s}
-#grid h3 button:hover{color:var(--gold)}
+#grid h3{margin:18px 0 0}#grid h3 button{width:100%;text-align:center;min-height:44px;font:600 20px/1.3 var(--show);letter-spacing:.015em;text-wrap:balance;background:var(--foil);background-size:100% 200%;-webkit-background-clip:text;background-clip:text;color:var(--gold);-webkit-text-fill-color:transparent;transition:background-position .35s}
+#grid h3 button:hover{background-position:0 100%}
+#lines b,#lines h3{font-family:var(--show);font-weight:600;color:var(--gold)}
 #grid .duo{flex:1;margin:2px 0 0;font:500 19px/1.32 var(--say);color:#e7cdbd}
 #grid .price{font:500 19px/1.2 var(--show);margin:12px 0 0}
 #grid .price::before{content:"";display:block;width:34px;height:1px;margin:0 auto 13px;background:var(--gold);opacity:.7}
 #grid .buy{font:600 19px/1 var(--say);margin-top:16px;border-color:#ecc97e73}
 #cats button{font:600 22px/1.2 var(--say)}
 #grid .pic::before{content:none}
-@media(max-width:640px){#grid h3 button{font-size:21px}#grid .duo{font-size:15.5px;text-wrap:balance;margin-inline:-4px}#grid .duo br{display:none}#grid .price{font-size:17px}#cats button{font-size:18.5px}}
-@media(min-width:1800px){#grid h3 button{font-size:29px}#grid .duo{font-size:21px}#grid .price,#grid .buy{font-size:22px}}
+@media(max-width:640px){#grid h3 button{font-size:16px;letter-spacing:0}#grid .duo{font-size:15.5px;text-wrap:balance;margin-inline:-4px}#grid .duo br{display:none}#grid .price{font-size:17px}#cats button{font-size:18.5px}}
+@media(min-width:1800px){#grid h3 button{font-size:23px}#grid .duo{font-size:21px}#grid .price,#grid .buy{font-size:22px}}
 @media(min-width:1800px){#hero p,.step p,#bride p,#made p{font-size:25px}}
 [hidden]{display:none!important}
 /* tablets held upright */
