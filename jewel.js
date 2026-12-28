@@ -132,7 +132,7 @@ const ART={
 
 function studio(r){const s=new T.Scene(),box=(x,y,z,w,h,i,c='#fff')=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};
  s.add(new T.Mesh(new T.SphereGeometry(20,32,16),new T.MeshBasicMaterial({color:'#46362b',side:T.BackSide})));
- box(-7,8,7,7,5,10,'#fff4e2');box(9,2,5,2.2,9,6,'#ffeeda');box(0,-10,5,9,2,2.8,'#ffd9c0');box(2,3,12,3,3,2.6);box(-10,-3,3,2,6,2.5,'#e8eeff');
+ box(-7,8,7,7,5,10,'#fff4e2');box(9,2,5,2.2,9,6,'#ffeeda');box(0,-10,5,9,2,2.8,'#ffd9c0');box(1,3,12,6,5,2.4,'#fff0dc');box(-10,-3,3,2,6,2.5,'#e8eeff');
  box(-3,9,-2,10,2,3,'#ffe9cf');box(5,7,9,1.2,4,9);box(-11,0,1,8,8,1,'#ffe2c0');box(11,-4,1,8,7,.8,'#ffd9b0');
  const g=new T.PMREMGenerator(r),t=g.fromScene(s,.012).texture;g.dispose();return t}
 // --- Light on real surfaces -------------------------------------------------
@@ -172,8 +172,8 @@ vec3 e=textureCubeUV(envMap,w,.04).rgb;e=mix(e,uCloth*.6,smoothstep(.1,-.4,w.z))
 vec3 fire=vec3(0);for(int i=0;i<7;i++){float a=float(i)*2.4;vec3 l=normalize(vec3(cos(a)*(.25+float(i)*.11),sin(a)*(.25+float(i)*.11)+.15,1.));float c=dot(w,l);fire+=pow(max(vec3(c-.0016,c,c+.0016),0.),vec3(700.))*FIRE;}
 vec3 ab=exp(-L*uSig);float cloud=vn(vec3(vGP.xy*5.,vGS*40.))*.5+vn(vec3(vGP.xy*13.,vGS*70.))*.3;
 vec3 body=ab*(e*GLOW+fire)+exp(-uSig*.7)*(BODY+cloud*CLOUD);float F=pow(1.-max(dot(-I,n),0.),4.);totalEmissiveRadiance+=body*(1.-F)*.96;}`;
-const MICRO=`{float f1=length(fwidth(vWP));vec3 g=vWP*GR;float k=1.-smoothstep(.25,.9,f1*GR);vec3 e=vec3(.35,0,0);float c=vn(g);vec3 dn=vec3(vn(g+e.xyy)-c,vn(g+e.yxy)-c,vn(g+e.yyx)-c);vec3 g2=vWP*.13;float c2=vn(g2);dn=dn*k*GA+vec3(vn(g2+e.xyy)-c2,vn(g2+e.yxy)-c2,vn(g2+e.yyx)-c2)*GB;
-normal=normalize(normal-(viewMatrix*vec4(dn,0.)).xyz);roughnessFactor=clamp(roughnessFactor+(vn(vWP*.35)-.45)*.16+(1.-k)*.03,.05,1.);}`;
+const MICRO=`{float f1=length(fwidth(vWP));vec3 wp=mat3(.36,.48,-.8,-.8,.6,0.,.48,.64,.6)*vWP;vec3 g=wp*GR;float k=1.-smoothstep(.25,.9,f1*GR);vec3 e=vec3(.35,0,0);float c=vn(g);vec3 dn=vec3(vn(g+e.xyy)-c,vn(g+e.yxy)-c,vn(g+e.yyx)-c);vec3 g2=wp*.13;float c2=vn(g2);dn=dn*k*GA+vec3(vn(g2+e.xyy)-c2,vn(g2+e.yxy)-c2,vn(g2+e.yyx)-c2)*GB;
+normal=normalize(normal-(viewMatrix*vec4(dn,0.)).xyz);roughnessFactor=clamp(roughnessFactor+(vn(wp*.11)*.6+vn(wp.zxy*.27)*.4-.45)*.09+(1.-k)*.03,.05,1.);}`;
 const dress=(m,kind,o={})=>{m.defines={...m.defines,AOK:(o.ao??1.5).toFixed(2),...o.def};m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,o.u);
   s.vertexShader='varying vec3 vWP;\n'+(kind==='gem'?'varying vec3 vGI,vGN,vGP;flat varying float vGS;flat varying mat3 vGR;\n':'')+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
 #ifdef USE_INSTANCING
