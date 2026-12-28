@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node serve.js",
     "bundle": "esbuild ../jewel.js --bundle --minify --format=iife --global-name=Jewel --outfile=../jewel.bundle.js",
-    "export": "node export.js jobs.json /tmp/pieces"
+    "stills": "node stills.js jobs.json ../img"
   },
   "keywords": [],
   "author": "",

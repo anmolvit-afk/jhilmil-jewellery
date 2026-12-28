@@ -29,14 +29,9 @@ Needs Node.js. From the `render` folder:
 npm install
 npm start          # preview at http://localhost:8080
 npm run bundle     # after changing jewel.js
-npm run export     # write each piece out for the photo renderer
+npm run stills     # retake every product picture (about 25 minutes)
 ```
 
-The product pictures are path-traced renders of the same 3D models, made with Blender:
-
-```
-pip install bpy numpy pillow
-python photo.py ../img 26 /tmp/pieces/*.json
-```
+The product pictures are taken with the same renderer the website uses live (`render/stills.js`), averaged over many frames, so each picture matches its 3D view.
 
 The 3D uses [three.js](https://threejs.org), under the MIT licence in `three.LICENSE.txt`.
