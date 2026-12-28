@@ -1,0 +1,6 @@
+/* Keep clear of the phone's status and gesture bars */
+:root{--t:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--b:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+body>header{padding-top:var(--t)}
+footer{padding-bottom:calc(40px + var(--b))}
+dialog[open]{margin-top:calc(var(--t) + 10px)!important;margin-bottom:calc(var(--b) + 10px)!important;max-height:calc(100dvh - var(--t) - var(--b) - 20px)!important}

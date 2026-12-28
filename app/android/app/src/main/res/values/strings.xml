@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Jhilmil</string>
+    <string name="title_activity_main">Jhilmil</string>
+    <string name="package_name">com.jhilmil.jewellery</string>
+    <string name="custom_url_scheme">com.jhilmil.jewellery</string>
+</resources>
